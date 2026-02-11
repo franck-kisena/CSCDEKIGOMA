@@ -1,0 +1,180 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block body %}
+         <div class="page-wrapper">
+            <div class="content container-fluid">
+               <div class="page-header">
+                  <div class="row align-items-center">
+                     <div class="col">
+                        <h3 class=" d-flex justify-content-center"></h3>
+                     </div>
+                  </div>
+               </div>
+               <div class="row">
+                  <div class="col-sm-12">
+                     <div class="card card-table">
+                        <div class="card-body">
+                           <p>
+                              <h1 class="page-title text-center">📘 Documentation du Système de Gestion Scolaire</h1>
+                              <br><h3>1. Présentation générale</h3>
+                              <br>Le Système de Gestion Scolaire (SGS) est une application web conçue pour faciliter la gestion administrative, pédagogique et financière d’un établissement scolaire. Il permet de gérer efficacement les élèves, les enseignants, les notes (périodes et examens), les paiements des frais scolaires ainsi que les utilisateurs du système, tout en respectant des règles strictes de permissions.
+                              <br>Le système est organisé autour de l’année scolaire, des semestres et des périodes, afin d’assurer une gestion claire et structurée des données.
+                              <br>________________________________________
+                              <br><h3>2. Gestion des élèves</h3>
+                              <br><h4>2.1 Enregistrement des élèves</h4>
+                              <br>L’école doit d’abord enregistrer les élèves dans le système. Chaque élève est :
+                              <br>•	Associé à une classe
+                              <br>•	Rattaché à une année scolaire active
+                              <br>•	Identifié par des informations personnelles (nom, prénom, sexe, etc.)
+                              <br>Cet enregistrement est indispensable pour permettre aux enseignants d’ajouter et de gérer les notes des élèves.
+                              <br>
+                              <br><h4>2.2 Liste des élèves</h4>
+                              <br>La page Liste des élèves affiche :
+                              <br>•	Tous les élèves enregistrés dans le système
+                              <br>•	Les élèves sont affichés par classe
+                              <br>Cette page permet une vue globale de la population scolaire et facilite la consultation rapide des informations des élèves.
+                              <br>________________________________________
+                              <br><h3>3. Dashboard (Tableau de bord)</h3>
+                              <br>La section Dashboard est accessible uniquement au préfet.
+                              <br>Elle permet de visualiser des statistiques globales, notamment :
+                              <br>•	Le nombre total d’élèves
+                              <br>•	Le nombre d’élèves masculins
+                              <br>•	Le nombre d’élèves féminins
+                              <br>•	Le nombre total d’utilisateurs du système
+                              <br>•	La totalité des frais scolaires payés par les élèves
+                              <br>⚠️ Les montants financiers affichés sont calculés en fonction du semestre actif dans le système.
+                              <br>Le Dashboard offre ainsi une vue synthétique et en temps réel de la situation administrative et financière de l’école.
+                              <br>________________________________________
+                              <br><h3>4. Périodes et examens</h3>
+                              <br><h4>4.1 Gestion des notes par période</h4>
+                              <br>Le système gère les notes des élèves par période :
+                              <br>•	1ère période
+                              <br>•	2ème période
+                              <br>•	3ème période
+                              <br>•	4ème période
+                              <br>Chaque classe possède ses propres cours enseignés. Pour chaque cours :
+                              <br>•	Une page spécifique est dédiée à la gestion et à l’affichage des notes
+                              <br>•	Les notes affichées correspondent uniquement à la période active
+                              <br>
+                              <br><h4>4.2 Gestion des examens</h4>
+                              <br>Chaque cours dispose d’un bouton “Notes des examens” qui permet :
+                              <br>•	D’accéder à la page de gestion des notes d’examen
+                              <br>•	D’afficher les notes selon le semestre actif
+                              <br>
+                              <br><h4>4.3 Permissions et sécurité</h4>
+                              <br>•	Seul le professeur qui enseigne le cours peut accéder à la page de ce cours
+                              <br>•	Même le préfet ne peut pas accéder à la page d’un cours
+                              <br>•	Les permissions sont attribuées par le préfet
+                              <br>Cela garantit la confidentialité et l’intégrité des données pédagogiques.
+                              <br>
+                              <br><h4>4.4 Génération des notes en PDF</h4>
+                              <br>Chaque page de cours contient un bouton “Générer” qui permet :
+                              <br>•	De générer un fichier PDF
+                              <br>•	De télécharger automatiquement les notes des élèves pour ce cours
+                              <br>
+                              <br><h4>4.5 Comment gérer les notes des élèves ?</h4>
+                              <br>POUR LES INTERROGATIONS
+                              <br>
+                              <br>Pour ajouter les notes des élèves entrer dans la page du cours que vous avais fait l'interro en suite cliquer sur le bouton “plus (+)” 
+                              <br>Cet button va vous amener un formulaire que vous devais mettre le point de l'élève
+                              <br>
+                              <br>Champs du formulaire :
+                              <br>•	1ere champ vous allais sélectionner l'élève
+                              <br>•	2ème champ vous allais sélectionner le cours
+                              <br>•	3ème champ vous allais sélectionner la periode (si les notes de l'interro que vous voulais ajouter est pour la periode qui est <br>dans cet champ vous la sélectionner sinon veuiller contacter le préfet pour qu'il puisse active un autre periode)
+                              <br>•	4ème-7ème  C'est pour mettre les point de l'élève qui est sélectionner (Vous devais entrer les point dans le champ de l'interro que vous avais fait <br>si par exemple vous avais fait la 2ème interro vous allais entrer les points des élèves dans le champ interro n°2 et vous laissais d'autres champs vides)
+                              <br>
+                              <br>⚠️ Si vous avais déjà ajouter les notes de la 1ere interro alors il faut juste regarder dans le tableau vous chercher les élèves <br>qui ont fait la 2eme periode est vous allais clique sur le button "<i class="far fa-edit mr-1"></i>" ça va vous amener un formulaire est vous allais voir ces notes de la 1ere interro ne le modifie pas vous allais juste entrer dans le note de la 2eme interro dans le champ interro n°2. 
+                              <br>
+                              <br>POUR LES EXAMENS
+                              <br>
+                              <br>Pour ajouter les notes des élèves entre dans la page du cours que tu as fait l'examen en suite cliquer sur le bouton “Notes Examens” 
+                              <br>Cet button va vous amener dans une page qui affiche les notes des élèves pour les examens en suite clique sur le button "<i class="fas fa-plus"></i>" il va vous amener un formulaire
+                              <br>Champs du formulaire :
+                              <br>•	1ère champ vous allais sélectionner l'élève
+                              <br>•	2ème champ vous allais sélectionner le cours
+                              <br>•	3ème champ vous allais sélectionner semestre(si les notes de l'examen que vous voulais ajouter est pour la semestre qui est <br>dans cet champ vous la sélectionner sinon veuiller contacter le préfet pour qu'il puisse active un autre semestre)
+                              <br>•	4ème champ vous allais mettre les notes de cet élèves qui est sélectionner 
+                              <br>________________________________________
+                              <br><h3>5. Totalité des notes</h3>
+                              <br><h4>5.1 Totalité des notes par période</h4>
+                              <br>Dans la section Totalité des notes :
+                              <br>•	Chaque classe possède sa propre page
+                              <br>•	Le système calcule la totalité des notes de chaque élève
+                              <br>•	Le pourcentage final de chaque élève est automatiquement calculé
+                              <br>Les résultats sont affichés selon la période active.
+                              <br>
+                              <br><h4>5.2 Totalité des notes des examens</h4>
+                              <br>Un bouton “Pour les examens” permet :
+                              <br>•	D’accéder à la page des résultats d’examen
+                              <br>•	D’afficher la totalité des notes et les pourcentages
+                              <br>•	Les données sont basées sur le semestre actif
+                              <br>
+                              <br><h4>5.3 Génération des résultats en PDF</h4>
+                              <br>Chaque page de la totalité des notes contient un bouton permettant :
+                              <br>•	De générer un PDF
+                              <br>•	De télécharger tous les résultats (notes et pourcentages)
+                              <br>
+                              <br><h4>5.4 Accès</h4>
+                              <br>•	Cette section est accessible uniquement aux professeurs titulaires de classe
+                              <br>•	Les permissions sont définies par le préfet
+                              <br>________________________________________
+                              <br><h3>6. Paiement des frais scolaires</h3>
+                              <br>La section Paiement permet la gestion financière des élèves.
+                              <br>
+                              <br><h4>6.1 Gestion des paiements</h4>
+                              <br>•	Le comptable peut enregistrer les paiements des élèves
+                              <br>•	Les paiements sont affichés par classe
+                              <br>•	Le système calcule automatiquement la dette restante pour chaque élève
+                              <br>Toutes les informations financières sont affichées en fonction du semestre actif dans le système.
+                              <br>________________________________________
+                              <br><h3>7. Gestion du système</h3>
+                              <br>Cette section est strictement réservée au préfet.
+                              <br>Elle permet de :
+                              <br>1.	Donner des permissions aux enseignants qui enseignent des cours dans des classes
+                              <br>2.	Fixer le prix des frais scolaires pour chaque semestre
+                              <br>3.	Choisir et désigner le comptable de l’école
+                              <br>4.	Donner des permissions aux titulaires de chaque classe
+                              <br>5.	Voir la liste de tous les utilisateurs disponibles dans le système
+                              <br>________________________________________
+                              <br>
+                              <br><h3>8. Gestion des accès et permissions</h3>
+                              <br><h4>8.1 Professeurs</h4>
+                              <br>•	Accès à la section Périodes et examens uniquement s’ils ont les permissions
+                              <br>•	Accès uniquement aux cours qu’ils enseignent
+                              <br>
+                              <br><h4>8.2 Professeurs titulaires</h4>
+                              <br>•	Accès à la section Totalité des notes de leur classe uniquement
+                              <br>
+                              <br><h4>8.3 Préfet</h4>
+                              <br>•	Accès exclusif aux sections :
+                              <br>o	Gérer le système
+                              <br>o	Année scolaire
+                              <br>o	Semestre
+                              <br>o	Période
+                              <br>o	Dashboard
+                              <br>________________________________________
+                              <br><h3>9. Conclusion</h3>
+                              <br>Le Système de Gestion Scolaire est un outil complet, sécurisé et structuré qui facilite la gestion académique et administrative de l’école. Grâce à une gestion rigoureuse des permissions, chaque utilisateur accède uniquement aux fonctionnalités qui lui sont attribuées, garantissant ainsi la fiabilité, la confidentialité et l’efficacité du système.
+                              <br>Ce système contribue à une meilleure organisation scolaire, une transparence dans la gestion des notes et des finances, et une modernisation des processus éducatifs.
+
+                           </p>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <footer class="d-flex justify-content-center">
+               <span>copyright &copy;  <script>document.write(new Date().getFullYear())</script> csc de kigoma.</span>
+            </footer>
+         </div>
+      </div>
+      <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+      <script src="{% static 'js/popper.min.js' %}"></script>
+      <script src="{% static 'plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+      <script src="{% static 'plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+      <script src="{% static 'plugins/datatables/datatables.min.js' %}"></script>
+      <script src="{% static 'js/script.js' %}"></script>
+   </body>
+</html>
+{% endblock %}

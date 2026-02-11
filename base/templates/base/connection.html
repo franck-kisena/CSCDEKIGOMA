@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+   <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+      <title>C.S.C de kigoma - se connecter</title>
+      <link rel="shortcut icon" href="{% static 'img/favicon.png' %}">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap">
+      <link rel="stylesheet" href="{% static 'plugins/bootstrap/css/bootstrap.min.css' %}">
+      <link rel="stylesheet" href="{% static 'plugins/fontawesome/css/fontawesome.min.css' %}">
+      <link rel="stylesheet" href="{% static 'plugins/fontawesome/css/all.min.css' %}">
+      <link rel="stylesheet" href="{% static 'css/style.css' %}">
+   </head>
+   <body>
+      <div class="main-wrapper login-body">
+         <div class="login-wrapper">
+            <div class="container">
+               <div class="loginbox">
+                  <div class="login-left">
+                     <img class="img-fluid" src="{% static 'img/logocopy2.png' %}" alt="Logo">
+                  </div>
+                  <div class="login-right">
+                     <div class="login-right-wrap">
+                        <span class="text-primary">
+                        {% for massage in messages %}
+                              {{massage}}
+                        {% endfor %}
+                        </span>
+                        <h1>Se connecter</h1>
+                        <p class="account-subtitle">Connectez-vous</p>
+                        <form action="" method="POST">
+                           {% csrf_token %}
+                           <div class="form-group">
+                              <input class="form-control" name="email" type="email" placeholder="Entrer votre adresse email">
+                           </div>
+                           <div class="form-group">
+                              <input class="form-control" name="password1" type="password" placeholder="Entrer votre mot de passse">
+                           </div>
+                           {% if error %}
+                              <small class="container py-4" style="color: brown;">
+                                 <ul>
+                                    {{error}}
+                                 </ul>
+                              </small>
+                           {% endif %}
+                           <div class="form-group">
+                              <button class="btn btn-primary btn-block" type="submit">Se Connecter</button>
+                           </div>
+                        </form>
+                        <div class="text-center forgotpass"><a href="{% url 'changer_le_mot_de_passe_par_email' %}">Changer le mot de passe ?</a></div>
+                        <div class="login-or">
+                           <span class="or-line"></span>
+                           <span class="span-or">or</span>
+                        </div>
+                        <div class="text-center dont-have">Vous n'avais pas de compte ? <a href="{% url 'inscription' %}">S'Inscrire</a></div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+      <script src="{% static 'js/popper.min.js' %}"></script>
+      <script src="{% static 'plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+      <script src="{% static 'js/script.js' %}"></script>
+   </body>
+</html>

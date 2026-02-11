@@ -1,0 +1,81 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block body %}
+         <div class="page-wrapper">
+            <div class="content container-fluid">
+               <div class="page-header">
+                  <div class="row align-items-center">
+                     <div class="col">
+                        <h3 class="page-title">Periodes</h3>
+                     </div>
+                     <div class="col-auto text-right float-right ml-auto">
+                        <a href="{% url 'cree_une_periode' %}" class="btn btn-primary"><i class="fas fa-plus"></i></a>
+                     </div>
+                  </div>
+               </div>
+               {% if messages %}
+               <ul class="messages d-flex justify-content-center">
+                   {% for message in messages %}
+                   <li class="text-danger">{{message}}</li>
+                   {% endfor %}
+               </ul>
+              {% endif %}
+               <div class="row">
+                  <div class="col-sm-12">
+                     {% if periodes %}
+                     <div class="card card-table card border-primary">
+                        <div class="card-body">
+                           <div class="table-responsive">
+                              <table class="table table-hover table-center mb-0">
+                                 <thead class="bg bg-info">
+                                    <tr>
+                                       <th>ID</th>
+                                       <th>Nom</th>
+                                       <th>Date du debut</th>
+                                       <th>Date de fin</th>
+                                       <th>Active</th>
+                                       <th>Action</th>
+                                    </tr>
+                                 </thead>
+                                 <tbody>
+                                    {% for periode in periodes %}
+                                    <tr>
+                                       <td>{{ periode.id }}</td>
+                                       <td>{{ periode.get_nom_display }}</td>
+                                       <td>{{ periode.date_debut|date:"d/m/Y" }}</td>
+                                       <td>{{ periode.date_fin|date:"d/m/Y" }}</td>
+                                       <td>
+                                          {% if periode.active %}
+                                             <span class="badge rounded-pill bg-info text-white"><i class="fa fa-regular fa-check"></i></span>
+                                          {% else %}
+                                             <span class="badge rounded-pill bg-danger text-white"><i class="fas fa-times"></i></span>
+                                          {% endif %}
+                                       </td>
+                                       <td><a href="{% url 'modifie_une_periode' periode.id %}" class="btn btn-primary"><i class="far fa-edit row"></i></a></td>
+                                    </tr>
+                                    {% endfor %}
+                                 </tbody>
+                              </table>
+                           </div>
+                        </div>
+                     </div>
+                     {% else %}
+                        <h4 class="alert alert-primary ms-4 me-4">Pas d'info</h4>
+                     {% endif %}
+                  </div>
+               </div>
+            </div>
+            <footer class="d-flex justify-content-center">
+               <span>copyright &copy;  <script>document.write(new Date().getFullYear())</script> csc de kigoma.</span>
+            </footer>
+         </div>
+      </div>
+      <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+      <script src="{% static 'js/popper.min.js' %}"></script>
+      <script src="{% static 'plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+      <script src="{% static 'plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+      <script src="{% static 'plugins/datatables/datatables.min.js' %}"></script>
+      <script src="{% static 'js/script.js' %}"></script>
+   </body>
+</html>
+{% endblock %}

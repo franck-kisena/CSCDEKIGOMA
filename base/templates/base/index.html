@@ -1,0 +1,213 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block body %}
+         <div class="page-wrapper">
+            <div class="content container-fluid">
+               <div class="page-header">
+                  <div class="row">
+                     <div class="col-sm-12">
+                        <h3 class="page-title">Bienvenue !</h3>
+                        <ul class="breadcrumb">
+                           <li class="breadcrumb-item active">Mr {{user.username}}</li>
+                        </ul>
+                     </div>
+                  </div>
+               </div>
+               <div class="row">
+                  <div class="col-xl-3 col-sm-6 col-12 d-flex">
+                     <div class="card bg-one w-100">
+                        <div class="card-body">
+                           <div class="db-widgets d-flex justify-content-between align-items-center">
+                              <div class="db-icon">
+                                 <i class="fas fa-user-graduate"></i>
+                              </div>
+                              <div class="db-info">
+                                 <h3>{{nombre_des_eleves}}</h3>
+                                 <h6>Nombre des élèves</h6>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-xl-3 col-sm-6 col-12 d-flex">
+                     <div class="card bg-two w-100">
+                        <div class="card-body">
+                           <div class="db-widgets d-flex justify-content-between align-items-center">
+                              <div class="db-icon">
+                                 <i class="fas fa-user-tie"></i>
+                              </div>
+                              <div class="db-info">
+                                 <h3>{{nombre_des_eleves_sexe_M}}</h3>
+                                 <h6>Garsons</h6>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-xl-3 col-sm-6 col-12 d-flex">
+                     <div class="card bg-three w-100">
+                        <div class="card-body">
+                           <div class="db-widgets d-flex justify-content-between align-items-center">
+                              <div class="db-icon">
+                                 <i class="fas fa-user-alt"></i>
+                              </div>
+                              <div class="db-info">
+                                 <h3>{{nombre_des_eleves_sexe_F}}</h3>
+                                 <h6>Filles</h6>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-xl-3 col-sm-6 col-12 d-flex">
+                     <div class="card bg-four w-100">
+                        <div class="card-body">
+                           <div class="db-widgets d-flex justify-content-between align-items-center">
+                              <div class="db-icon">
+                                 <i class="fas fa-user-alt"></i>
+                              </div>
+                              <div class="db-info">
+                                 <h3>{{nombre_de_professeur}}</h3>
+                                 <h6>Nombre d'utilisateur</h6>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-xl-0 col-sm-4 col-12 d-flex">
+                     <div class="card bg-four w-100">
+                        <div class="card-body">
+                           <div class="db-widgets d-flex justify-content-between align-items-center">
+                              <div class="db-icon">
+                                 <i class="fas fa-money-bill-alt"></i>
+                              </div>
+                              <div class="db-info">
+                                 <h3> {{total_payer|floatformat:"3"}} Tsh</h3>
+                                 <h6>Total frais scolaires</h6>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="row">
+                  <div class="col-md-12 col-lg-6">
+                     <div class="card card-chart card border-primary">
+                        <div class="card-header">
+                           <div class="row align-items-center">
+                              <div class="col-6">
+                                 <h5 class="card-title">Statistique</h5>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="card-body">
+                           <div id="apexcharts-area"></div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-md-12 col-lg-6">
+                     <div class="card card-chart card border-primary">
+                        <div class="card-header">
+                           <div class="row align-items-center">
+                              <div class="col-6">
+                                 <h5 class="card-title">Nombre des eleves</h5>
+                              </div>
+                              <div class="col-6">
+                                 <ul class="list-inline-group text-right mb-0 pl-0">
+                                    <li class="list-inline-item">
+                                    </li>
+                                 </ul>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="card-body">
+                           <div id="bar"></div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="row">
+                  <div class="col-md-6 d-flex">
+                     <div class="card flex-fill card border-primary">
+                        <div class="card-header">
+                           <h5 class="card-title">5 premier eleves pour la {{periode_active}} </h5>
+                        </div>
+                        <div class="card-body">
+                           <div class="table-responsive">
+                              <table class="table table-hover table-center">
+                                 <thead class="bg bg-info">
+                                    <tr>
+                                       <th>Nom</th>
+                                       <th>Postnom</th>
+                                       <th>Prenom</th>
+                                       <th>Pourcentage</th>
+                                       <th>Classe</th>
+                                    </tr>
+                                 </thead>
+                                 <tbody>
+                                    {% for notes in ertyui %}
+                                    <tr>
+                                       <td class="text-nowrap">{{notes.eleve.nom}}</td>
+                                       <td class="text-nowrap">{{notes.eleve.postnom}}</td>
+                                       <td class="text-nowrap">{{notes.eleve.prenom}}</td>
+                                       <td class="text-nowrap">{{notes.pourcentage}} %</td>
+                                       <td class="text-nowrap">{{notes.eleve.classe.nom}}</td> 
+                                    </tr>
+                                    {% endfor %}
+                                 </tbody>
+                              </table>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-md-6 d-flex">
+                     <div class="card flex-fill card border-primary">
+                        <div class="card-header">
+                           <h5 class="card-title">5 premier eleves pour l'examen de la {{semestre_active}} </h5>
+                        </div>
+                        <div class="card-body">
+                           <div class="table-responsive">
+                              <table class="table table-hover table-center">
+                                 <thead class="bg bg-info">
+                                    <tr>
+                                       <th>Nom</th>
+                                       <th>Postnom</th>
+                                       <th class="text-center">Prenom</th>
+                                       <th class="text-center">Classe</th>
+                                       <th class="text-center">Pourcentage</th>
+                                    </tr>
+                                 </thead>
+                                 <tbody>
+                                    <tr>
+                                       <td class="text-nowrap">hyjyu</td>
+                                       <td class="text-nowrap">reyyt</td>
+                                       <td class="text-nowrap">bnbnbn</td>
+                                       <td class="text-nowrap">,;k;k</td>
+                                       <td class="text-nowrap">qzfef</td>
+
+                                    </tr>
+                                 </tbody>
+                              </table>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               
+            </div>
+            <footer class="text-center">
+               <span>copyright &copy;  <script>document.write(new Date().getFullYear())</script> csc de kigoma.</span>
+            </footer>
+         </div>
+      </div>
+      <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+      <script src="{% static 'js/popper.min.js' %}"></script>
+      <script src="{% static 'plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+      <script src="{% static 'plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+      <script src="{% static 'plugins/apexchart/apexcharts.min.js' %}"></script>
+      <script src="{% static 'plugins/apexchart/chart-data.js' %}"></script>
+      <script src="{% static 'js/script.js' %}"></script>
+   </body>
+   
+</html>
+{% endblock %}

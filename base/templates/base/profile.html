@@ -1,0 +1,180 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block body %}
+         <div class="page-wrapper">
+            <div class="content container-fluid">
+               <div class="page-header">
+                  <div class="row">
+                     <div class="col">
+                        <h3 class="page-title">Profile</h3>
+                        <ul class="breadcrumb">
+                           <li class="breadcrumb-item"><a href="{% url 'documentation' %}">Accuiel</a></li>
+                           <li class="breadcrumb-item active">Profile</li>
+                        </ul>
+                     </div>
+                  </div>
+               </div>
+               {% if messages %}
+               <ul class="messages d-flex justify-content-center">
+                   {% for message in messages %}
+                   <li class="" style="color: darkgreen;">{{message}}</li>
+                   {% endfor %}
+               </ul>
+              {% endif %}
+               <div class="row">
+                  <div class="col-md-12">
+                     <div class="profile-header">
+                        <div class="row align-items-center">
+                           <div class="col-auto profile-image">
+                              <img class="rounded-circle" alt="User Image" src="{% if user.image_de_profil %} 
+                                 {{user.image_de_profil.url}} 
+                              {% else %} 
+                                 {% static 'img/profiles/avatar-02.jpg' %} 
+                              {% endif %}">
+                           </div>
+                           <div class="col ml-md-n2 profile-user-info">
+                              <h4 class="user-name mb-0">{{user.username}}</h4>
+                              <h6 class="text-muted"> {{user.get_profession_display}} </h6>
+                              <div class="user-Location"><i class="fas fa-map-marker-alt"></i> {{user.address}} </div>
+                           </div>
+                           <div class="col-auto profile-btn">
+                              <a href="{% url 'modifie_profile' user.id %}" class="btn btn-primary">Modifie</a>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="profile-menu">
+                        <ul class="nav nav-tabs nav-tabs-solid">
+                           <li class="nav-item">
+                              <a class="nav-link active" data-toggle="tab" href="#per_details_tab">Profile</a>
+                           </li>
+                           <li class="nav-item">
+                              <a class="nav-link" data-toggle="tab" href="#PERIODES">Detail Interros</a>
+                           </li>
+                           <li class="nav-item">
+                              <a class="nav-link" data-toggle="tab" href="#SEMESTRES">Detail examens</a>
+                           </li>
+                        </ul>
+                     </div>
+                     <div class="tab-content profile-tab-cont">
+                        <div class="tab-pane fade show active" id="per_details_tab">
+                           <div class="row">
+                              <div class="col-lg-9">
+                                 <div class="card">
+                                    <div class="card-body">
+                                       <h5 class="card-title d-flex justify-content-between">
+                                          <span>Details Personnel</span>
+                                          <a class="edit-link" href="{% url 'modifie_profile' user.id %}"><i class="far fa-edit mr-1"></i>Modifie</a>
+                                       </h5>
+                                       <div class="row">
+                                          <p class="col-sm-3 text-muted text-sm-right mb-0 mb-sm-3">Nom</p>
+                                          <p class="col-sm-9">{{user.first_name}} {{user.last_name}} {{user.prenom}} </p>
+                                       </div>
+                                       <div class="row">
+                                          <p class="col-sm-3 text-muted text-sm-right mb-0 mb-sm-3">Email</p>
+                                          <p class="col-sm-9">{{user.email}}</p>
+                                       </div>
+                                       <div class="row">
+                                          <p class="col-sm-3 text-muted text-sm-right mb-0 mb-sm-3">Numero</p>
+                                          <p class="col-sm-9">{{user.numero}}</p>
+                                       </div>
+                                       <div class="row">
+                                          <p class="col-sm-3 text-muted text-sm-right mb-0">Address</p>
+                                          <p class="col-sm-9 mb-0">{{user.address}}<br>
+                                          </p>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                        </div>
+                        <div id="PERIODES" class="tab-pane fade">
+                           <div class="card">
+                              <div class="card-body">
+                                 <h5 class="card-title d-flex justify-content-between">
+                                    <span>Details des interros</span>
+                                    <a class="edit-link" href="{% url 'ajouter_detail_interros' %}"><i class="fas fa-plus"></i>Ajouter</a>
+                                 </h5>
+                                 <div class="table-responsive">
+                              <table class="table table-hover table-center">
+                                 <thead class="bg bg-info">
+                                    <tr>
+                                       <th>Classe</th>
+                                       <th>Cours</th>
+                                       <th>Interro</th>
+                                       <th>Points</th>
+                                       <th>Date</th>
+                                       <th>Periodes</th>
+                                       <th>Action</th>
+                                    </tr>
+                                 </thead>
+                                 <tbody>
+                                    {% for detail_de_interro in detail_des_interros %}
+                                    <tr>
+                                       <td class="text-nowrap">{{detail_de_interro.classe.nom}}</td>
+                                       <td class="text-nowrap">{{detail_de_interro.cours}}</td>
+                                       <td class="text-nowrap">{{detail_de_interro.get_numero_interro_display }}</td>
+                                       <td class="text-nowrap">Sur {{detail_de_interro.max_point}} Point</td>
+                                       <td class="text-nowrap">{{detail_de_interro.date|date:"d/m/Y"}}</td> 
+                                       <td class="text-nowrap">{{detail_de_interro.periode}}</td> 
+                                       <td class="text-nowrap"><a href="{% url 'modifie_detail_interros' detail_de_interro.id %}" class="btn btn-primary"><i class="far fa-edit mr-1"></i></a></td> 
+                                    </tr>
+                                    {% endfor %}
+                                 </tbody>
+                              </table>
+                           </div>
+                              </div>
+                           </div>
+                        </div>
+                        <div id="SEMESTRES" class="tab-pane fade">
+                           <div class="card">
+                              <div class="card-body">
+                                 <h5 class="card-title d-flex justify-content-between">
+                                    <span>Details des examens</span>
+                                    <a class="edit-link" href="{% url 'ajouter_detail_examens' %}"><i class="fas fa-plus"></i>Ajouter</a>
+                                 </h5>
+                                 <div class="table-responsive">
+                              <table class="table table-hover table-center">
+                                 <thead class="bg bg-info">
+                                    <tr>
+                                       <th>Classe</th>
+                                       <th>Cours</th>
+                                       <th>Examen</th>
+                                       <th>Points</th>
+                                       <th>Date</th>
+                                       <th>Semestre</th>
+                                       <th>Action</th>
+                                    </tr>
+                                 </thead>
+                                 <tbody>
+                                    {% for detail_de_examen in detail_des_examens %}
+                                    <tr>
+                                       <td class="text-nowrap">{{detail_de_examen.classe.nom}}</td>
+                                       <td class="text-nowrap">{{detail_de_examen.cours}}</td>
+                                       <td class="text-nowrap">{{detail_de_examen.get_examen_display}}</td>
+                                       <td class="text-nowrap">Sur {{detail_de_examen.max_point}} Points</td>
+                                       <td class="text-nowrap">{{detail_de_examen.date|date:"d/m/Y"}}</td>
+                                       <td class="text-nowrap">{{detail_de_examen.semestre}}</td>  
+                                       <td class="text-nowrap"><a href="{% url 'modifie_detail_examens' detail_de_examen.id %}" class="btn btn-primary"><i class="far fa-edit mr-1"></i></a></td> 
+                                    </tr>
+                                    {% endfor %}
+                                 </tbody>
+                              </table>
+                           </div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <script data-cfasync="false" src="../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+      <script src="{% static 'js/popper.min.js' %}"></script>
+      <script src="{% static 'plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+      <script src="{% static 'plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+      <script src="{% static 'js/script.js' %}"></script>
+   </body>
+</html>
+{% endblock %}
+

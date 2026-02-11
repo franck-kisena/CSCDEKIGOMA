@@ -1,0 +1,17 @@
+Bonjour {{ user.username }},
+
+Nous avons reçu une demande de réinitialisation de mot de passe pour votre compte.
+
+Pour définir un nouveau mot de passe, veuillez cliquer sur le lien ci-dessous :
+
+{{ protocol }}://{{ domain }}{% url 'nouveau_mot_de_passe' uidb64=uid token=token %}
+
+Ce lien est sécurisé et valable pour une durée limitée.
+S’il expire, vous devrez faire une nouvelle demande.
+
+Si vous n’êtes pas à l’origine de cette demande, vous pouvez ignorer cet email en toute sécurité.
+Aucun changement ne sera effectué sur votre compte.
+
+Cordialement,
+L’équipe support
+{{ domain }}

@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="Fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+    <title>C.S.C de kigoma</title>
+    <link rel="shortcut icon" href="{% static 'img/favicon.png' %}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap">
+    <link rel="stylesheet" href="{% static 'plugins/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'plugins/fontawesome/css/fontawesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'plugins/fontawesome/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="main-wrapper login-body">
+        <div class="login-wrapper">
+            <div class="container">
+                <div class="loginbox">
+                    <div class="login-left">
+                        <img class="img-fluid" src="{% static 'img/logocopy2.png' %}" alt="Logo">
+                    </div>
+                    <div class="login-right">
+                        <div class="login-right-wrap">
+                            {% if messages %}
+                                <ul class="messages d-flex justify-content-center">
+                                    {% for message in messages %}
+                                    <li class="alert alert-primary ms-4 me-4">{{message}}</li>
+                                    <li><a href="{% url 'page_de_connection' %}">Se connecter</a></li>
+                                    {% endfor %}
+                                </ul>
+                                {% else %}
+                                    <h1>Nouveau mot de passe.</h1>
+                                    <form method="POST">
+                                        {% csrf_token %}
+                                        <div class="form-group">
+                                            {{ form.as_p }}
+                                        </div>
+                                        <div class="form-group mb-0">
+                                            <button class="btn btn-primary btn-block" type="submit">Changer</button>
+                                        </div>
+                                    </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+<script src="{% static 'js/popper.min.js' %}"></script>
+<script src="{% static 'plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
+

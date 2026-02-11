@@ -1,0 +1,666 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+   <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+      <title>C.S.C DE KIGOMA</title>
+      <link rel="shortcut icon" href="{% static 'img/favicon.png' %}">
+      <link rel="preconnect" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap">
+      <link rel="stylesheet" href="{% static 'plugins/bootstrap/css/bootstrap.min.css' %}">
+      <link rel="stylesheet" href="{% static 'plugins/fontawesome/css/fontawesome.min.css' %}">
+      <link rel="stylesheet" href="{% static 'plugins/fontawesome/css/all.min.css' %}">
+      <link rel="stylesheet" href="{% static 'css/style.css' %}">
+   </head>
+   <body>
+      <div class="main-wrapper">
+         <div class="header bg bg-secondary">
+            <div class="header-left bg bg-primary">
+               <a href="{% url 'documentation' %}" class="logo">
+               <img src="{% static 'img/csc.png' %}" alt="Logo">
+               </a>
+               <a href="{% url 'documentation' %}" class="logo logo-small">
+               <img src="{% static 'img/logo-small.png' %}" alt="Logo" width="30" height="30">
+               </a>
+            </div>
+            <a href="javascript:void(0);" id="toggle_btn">
+            <i class="fas fa-align-left"></i>
+            </a>
+            <div class="top-nav-search">
+               <form method="GET" action="{% url 'bar_de_recherche' %}">
+                  <input type="search" class="form-control" placeholder="Chercher un eleve" name="q" value="{{request.GET.q}}">
+                  <button class="btn" type="submit"><i class="fas fa-search"></i></button>
+               </form>
+            </div>
+            <a class="mobile_btn" id="mobile_btn">
+            <i class="fas fa-bars"></i>
+            </a>
+            <ul class="nav user-menu">
+               <li class="nav-item dropdown noti-dropdown">
+                  <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                  <i class="far fa-bell"></i> <span class="badge badge-pill">3</span>
+                  </a>
+                  <div class="dropdown-menu notifications">
+                     <div class="topnav-dropdown-header">
+                        <span class="notification-title">Notifications</span>
+                        <a href="javascript:void(0)" class="clear-noti"> X </a>
+                     </div>
+                     <div class="noti-content">
+                        <ul class="notification-list">
+                           <li class="notification-message">
+                              <a href="#">
+                                 <div class="media">
+                                    <div class="media-body"> 
+                                       <p class="noti-time"><span class="noti-title small">ANNEE SCOLAIRES</span></p>
+                                       <p class="noti-details"><span class="noti-title"> 
+                                          {% if ANNEE_ACTIVE %} L'année <span class="text-info">{{ANNEE_ACTIVE}}</span> </span> est activé 
+                                          {% else %} 
+                                          <span class="noti-title" style="color: brown;">Pas d'année scolaire active</span> 
+                                          {% endif %} </p>                                 
+                                    </div>
+                                 </div>
+                              </a>
+                           </li>
+                           <li class="notification-message">
+                              <a href="#">
+                                 <div class="media">
+                                    <div class="media-body"> 
+                                       <p class="noti-time"><span class="noti-title small">SEMESTRE</span></p>
+                                       <p class="noti-details"><span class="noti-title"> 
+                                          {% if SEMESTRE %} La <span class="text-info">{{SEMESTRE}}</span> </span> est activé 
+                                          {% else %} 
+                                          <span class="noti-title" style="color: brown;">Pas de semestre active.</span> 
+                                          {% endif %} </p>                                 
+                                    </div>
+                                 </div>
+                              </a>
+                           </li>
+                           <li class="notification-message">
+                              <a href="#">
+                                 <div class="media">
+                                    <div class="media-body"> 
+                                       <p class="noti-time"><span class="noti-title small">PERIODE</span></p>
+                                       <p class="noti-details"><span class="noti-title"> 
+                                          {% if PERIODE %} La <span class="text-info">{{PERIODE}}</span> </span> est activé 
+                                          {% else %} 
+                                          <span class="noti-title" style="color: brown;">Pas de periode active.</span> 
+                                          {% endif %} </p>                                 
+                                    </div>
+                                 </div>
+                              </a>
+                           </li>
+                        </ul>
+                     </div>
+                     <div class="topnav-dropdown-footer">
+                        <a href="#"></a>
+                     </div>
+                  </div>
+               </li>
+               <li class="nav-item dropdown has-arrow">
+                  <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                  <span class="user-img"><img class="rounded-circle" src="{% if user.image_de_profil %}
+                        {{user.image_de_profil.url}} 
+                     {% else %} 
+                        {% static 'img/cscimage.jpg' %} 
+                     {% endif %}" width="31" alt="{{user.get_profession_display}}"></span>
+                  </a>
+                  <div class="dropdown-menu">
+                     <div class="user-header">
+                        <div class="avatar avatar-sm">
+                           <img class="rounded-circle" src="{% if user.image_de_profil %} 
+                              {{user.image_de_profil.url}} 
+                           {% else %} 
+                              {% static 'img/cscimage.jpg' %} 
+                           {% endif %}" width="31" alt="{{user.get_profession_display}}">
+                        </div>
+                        <div class="user-text">
+                           <h6>{{user.username}}</h6>
+                           <p class="text-muted mb-0">{{user.get_profession_display}}</p>
+                        </div>
+                     </div>
+                     <a class="dropdown-item" href="{% url 'profile' %}">Mon Profile</a>
+                     <a class="dropdown-item" href="{% url 'quitter' %}">Quitter</a>
+                  </div>
+               </li>
+            </ul>
+         </div>
+         <div class="sidebar bg bg-primary" id="sidebar">
+            <div class="sidebar-inner slimscroll">
+               <div id="sidebar-menu" class="sidebar-menu">
+                  <ul>
+                     <li class="menu-title">
+                        <span>Main Menu</span>
+                     </li>
+                     <li class="submenu">
+                        <a href="#"><i class="fas fa-chart-line"></i> <span> Tableau de bord</span> <span class="menu-arrow"></span></a>
+                        <ul>
+                           <li><a href="{% url 'tableau_de_bord' %}" class="">Dashboard</a></li>
+                           <li><a href="{% url 'liste_des_eleves' %}">Liste des eleves</a></li>
+                           <li><a href="{% url 'documentation' %}">Documentation</a></li>
+                        </ul>
+                     </li>
+                     <li class="submenu">
+                        <a href="#"><i class="fas fa-book-open"></i> <span>Périodes et Examens</span> <span class="menu-arrow"></span></a>
+                        <ul>
+                                                 <!-- NOTES 7éme Année -->
+                           <li class="submenu">
+                                <a href="#"><span>7éme Année</span> <span class="menu-arrow"></span></a>
+                                <ul>
+                                    <li class="submenu">
+                                       <a href="#"><span>Mathématiques</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'algebre_7emenotes_periodes' %}">Algèbre</a></li>
+                                          <li><a href="{% url 'arthmetique_7emenotes_periodes' %}">Arithmétique</a></li>
+                                          <li><a href="{% url 'geometrie_7emenotes_periodes' %}">Géométrie</a></li>
+                                          <li><a href="{% url 'statistique_7emenotes_periodes' %}">Statistique</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>S.V.T</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'anatomie_7emenotes_periodes' %}">Anatomie</a></li>
+                                          <li><a href="{% url 'botanique_7emenotes_periodes' %}">Botanique</a></li>
+                                          <li><a href="{% url 'zoologie_7emenotes_periodes' %}">Zoologie</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Sc Phy,Tic</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'science_physique_7emenotes_periodes' %}">Science physique</a></li>
+                                          <li><a href="{% url 'technologie_7emenotes_periodes' %}">Technologie</a></li>
+                                          <li><a href="{% url 'informatique_7emenotes_periodes' %}">Tic</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Langues</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'anglais_7emenotes_periodes' %}">Anglais</a></li>
+                                          <li><a href="{% url 'francais_7emenotes_periodes' %}">Français</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Univers social et Env</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'e_v_7emenotes_periodes' %}">Education à la vie</a></li>
+                                          <li><a href="{% url 'e_c_m_7emenotes_periodes' %}">Education civique et morale</a></li>
+                                          <li><a href="{% url 'geographie_7emenotes_periodes' %}">Géographie</a></li>
+                                          <li><a href="{% url 'histoire_7emenotes_periodes' %}">Histoire</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Arts</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'dessin_7emenotes_periodes' %}">Dessin</a></li>
+                                          <li><a href="{% url 'musique_7emenotes_periodes' %}">Musique</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Dev personnel</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'education_physique_7emenotes_periodes' %}">Education physique</a></li>
+                                       </ul>
+                                    </li>
+                                </ul>
+                           </li>
+                                                       <!-- NOTES 8éme ANNEE -->
+                           <li class="submenu">
+                                <a href="#"><span>8éme Année</span> <span class="menu-arrow"></span></a>
+                                <ul>
+                                    <li class="submenu">
+                                       <a href="#"><span>Mathématiques</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'algebre_8emenotes_periodes' %}">Algèbre</a></li>
+                                          <li><a href="{% url 'arthmetique_8emenotes_periodes' %}">Arithmétique</a></li>
+                                          <li><a href="{% url 'geometrie_8emenotes_periodes' %}">Géométrie</a></li>
+                                          <li><a href="{% url 'statistique_8emenotes_periodes' %}">Statistique</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>S.V.T</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'anatomie_8emenotes_periodes' %}">Anatomie</a></li>
+                                          <li><a href="{% url 'botanique_8emenotes_periodes' %}">Botanique</a></li>
+                                          <li><a href="{% url 'zoologie_8emenotes_periodes' %}">Zoologie</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Sc Phy,Tic</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'science_physique_8emenotes_periodes' %}">Science physique</a></li>
+                                          <li><a href="{% url 'technologie_8emenotes_periodes' %}">Technologie</a></li>
+                                          <li><a href="{% url 'informatique_8emenotes_periodes' %}">Tic</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Langues</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'anglais_8emenotes_periodes' %}">Anglais</a></li>
+                                          <li><a href="{% url 'francais_8emenotes_periodes'  %}">Français</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Univers social et Env</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'e_v_8emenotes_periodes' %}">Education à la vie</a></li>
+                                          <li><a href="{% url 'e_c_m_8emenotes_periodes' %}">Education civique et morale</a></li>
+                                          <li><a href="{% url 'geographie_8emenotes_periodes' %}">Géographie</a></li>
+                                          <li><a href="{% url 'histoire_8emenotes_periodes' %}">Histoire</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Arts</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'dessin_8emenotes_periodes' %}">Dessin</a></li>
+                                          <li><a href="{% url 'musique_8emenotes_periodes' %}">Musique</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Dev personnel</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'education_physique_8emenotes_periodes' %}">Education physique</a></li>
+                                       </ul>
+                                    </li>
+                                </ul>
+                           </li>
+                                                        <!-- NOTES 1ére Année SC -->
+                           <li class="submenu">
+                                <a href="#"><span>1ére Année SC</span> <span class="menu-arrow"></span></a>
+                                <ul>
+                                    <li class="submenu">
+                                       <a href="#"><span>Mathématiques</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'algebre_stat_et_analyse_1ere_sc_notes_periodes' %}">Alg,Stat et Analy</a></li>
+                                          <li><a href="{% url 'geom_et_trig_1ere_sc_notes_periodes' %}">Géom et Trig</a></li>
+                                          <li><a href="{% url 'dessin_scientifique_1ere_sc_notes_periodes' %}">Dessin sc</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>S.V.T</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'biologie_generale_1ere_sc_notes_periodes' %}">Biologie gén</a></li>
+                                          <li><a href="{% url 'microbiologie_1ere_sc_notes_periodes' %}">Microbiologie</a></li>
+                                          <li><a href="{% url 'geologie_1ere_sc_notes_periodes' %}">Géologie</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Sc Phy,Tic</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'chimie_1ere_sc_notes_periodes' %}">Chimie</a></li>
+                                          <li><a href="{% url 'physique_1ere_sc_notes_periodes' %}">Physique</a></li>
+                                          <li><a href="{% url 'informatique_1ere_sc_notes_periodes' %}">Tic</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Langues</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'anglais_1ere_sc_notes_periodes' %}">Anglais</a></li>
+                                          <li><a href="{% url 'francais_1ere_sc_notes_periodes' %}">Français</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Univers Social et Env</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'e_c_m_1ere_sc_notes_periodes' %}">Ed. Civique et Moral</a></li>
+                                          <li><a href="{% url 'geographie_1ere_sc_notes_periodes' %}">Géographie</a></li>
+                                          <li><a href="{% url 'histoire_1ere_sc_notes_periodes' %}">Histoire</a></li>
+                                          <li><a href="{% url 'e_v_1ere_sc_notes_periodes' %}">Education à la vie</a></li>
+                                          <li><a href="{% url 'sociologie_africaine_1ere_sc_notes_periodes' %}">Sociologie Africaine</a></li>
+                                          <li><a href="{% url 'religion_1ere_sc_notes_periodes' %}">Religion</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Dev personnel</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'education_physique_1ere_sc_notes_periodes' %}">Education physique</a></li>
+                                       </ul>
+                                    </li>
+                                </ul>
+                           </li>
+                                                    <!-- NOTES 1ére ANNEE CG -->
+                           
+                           <li class="submenu">
+                                <a href="#"><span>1ére Année CG</span> <span class="menu-arrow"></span></a>
+                                <ul>
+                                    <li class="submenu">
+                                       <a href="#"><span>Cours</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'religion_1ere_cg_notes_periodes' %}">Religion</a></li>
+                                          <li><a href="{% url 'e_c_m_1ere_cg_notes_periodes' %}">E.C.M</a></li>
+                                          <li><a href="{% url 'education_physique_1ere_cg_notes_periodes' %}">Education physique</a></li>
+                                          <li><a href="{% url 'droit_civil_1ere_cg_notes_periodes' %}">Droit civil</a></li>
+                                          <li><a href="{% url 'geographie_economique_1ere_cg_notes_periodes' %}">Géo economique</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Cours</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'math_generale_1ere_cg_notes_periodes' %}">Math.Générale</a></li>
+                                          <li><a href="{% url 'math_financiere_1ere_cg_notes_periodes' %}">Math.Financiere</a></li>
+                                          <li><a href="{% url 'fiscalite_1ere_cg_notes_periodes' %}">Fiscalité</a></li>
+                                          <li><a href="{% url 'correspondance_com_francais_1ere_cg_notes_periodes' %}">C.C.F</a></li>
+                                          <li><a href="{% url 'correspondance_com_anglais_1ere_cg_notes_periodes' %}">C.C.A</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Cours</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'docom_1ere_cg_notes_periodes' %}">Docom</a></li>
+                                          <li><a href="{% url 'anglais_1ere_cg_notes_periodes' %}">Anglais</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Cours</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'francais_1ere_cg_notes_periodes' %}">Français</a></li>
+                                          <li><a href="{% url 'informatique_1ere_cg_notes_periodes' %}">Informatique</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Cours</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'comptabilite_1ere_cg_notes_periodes' %}">Comptabilite</a></li>
+                                       </ul>
+                                    </li>
+                                </ul>
+                           </li>
+                                                        <!--  Cours de 2éme Année SC  -->
+                           <li class="submenu">
+                                <a href="#"><span>2éme Année SC</span> <span class="menu-arrow"></span></a>
+                                <ul>
+                                    <li class="submenu">
+                                       <a href="#"><span>Mathématiques</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'algebre_et_analyse_2eme_sc_notes_periodes' %}">Algèbre et Analyse</a></li>
+                                          <li><a href="{% url 'geometrie_et_trigo_2eme_sc_notes_periodes' %}">Géométrie et trigo</a></li>
+                                          <li><a href="{% url 'dessin_scientifique_2eme_sc_notes_periodes' %}">Dessin scientifique</a></li>
+                                          <li><a href="{% url 'statistique_2eme_sc_notes_periodes' %}">Statistique</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>S.V.T</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'biologie_generale_2eme_sc_notes_periodes' %}">Biologie generale</a></li>
+                                          <li><a href="{% url 'microbiologie_2eme_sc_notes_periodes' %}">Microbiologie</a></li>
+                                          <li><a href="{% url 'geologie_2eme_sc_notes_periodes' %}">Géologie</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Sc Phy,Tic</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'chimie_2eme_sc_notes_periodes' %}">Chimie</a></li>
+                                          <li><a href="{% url 'physique_2eme_sc_notes_periodes' %}">Physique</a></li>
+                                          <li><a href="{% url 'informatique_2eme_sc_notes_periodes' %}">Informatique</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Langues</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'anglais_2eme_sc_notes_periodes' %}">Anglais</a></li>
+                                          <li><a href="{% url 'francais_2eme_sc_notes_periodes' %}">Français</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Univers social et Env</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'e_c_m_2eme_sc_notes_periodes' %}">Education civique et morale</a></li>
+                                          <li><a href="{% url 'geographie_2eme_sc_notes_periodes' %}">Géographie</a></li>
+                                          <li><a href="{% url 'histoire_2eme_sc_notes_periodes' %}">Histoire</a></li>
+                                          <li><a href="{% url 'e_v_2eme_sc_notes_periodes' %}">Education à la vie</a></li>
+                                          <li><a href="{% url 'economie_politique_2eme_sc_notes_periodes' %}">Economique politique</a></li>
+                                          <li><a href="{% url 'religion_2eme_sc_notes_periodes' %}">Religion</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Dev personnel</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'education_physique_2eme_sc_notes_periodes' %}">Education physique</a></li>
+                                       </ul>
+                                    </li>
+                                </ul>
+                           </li>
+                                                             <!-- NOTES 2éme Année CG -->
+                           <li class="submenu">
+                                <a href="#"><span>2éme Année CG</span> <span class="menu-arrow"></span></a>
+                                <ul>
+                                    <li class="submenu">
+                                       <a href="#"><span>Cours</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'religion_2eme_cg_notes_periodes' %}">Religion</a></li>
+                                          <li><a href="{% url 'e_c_m_2eme_cg_notes_periodes' %}">E.C.M</a></li>
+                                          <li><a href="{% url 'education_physique_2eme_cg_notes_periodes' %}">Education physique</a></li>
+                                          <li><a href="{% url 'droit_civil_2eme_cg_notes_periodes' %}">Droit civil</a></li>
+                                          <li><a href="{% url 'geographie_economique_2eme_cg_notes_periodes' %}">Géo economique</a></li>
+                                          <li><a href="{% url 'docom_2eme_cg_notes_periodes' %}">Docom</a></li>
+                                          <li><a href="{% url 'anglais_2eme_cg_notes_periodes' %}">Anglais</a></li>
+                                          <li><a href="{% url 'comptabilite_2eme_cg_notes_periodes' %}">Comptabilite</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Cours</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'math_generale_2eme_cg_notes_periodes' %}">Math.Générale</a></li>
+                                          <li><a href="{% url 'math_financiere_2eme_cg_notes_periodes' %}">Math.Financiere</a></li>
+                                          <li><a href="{% url 'fiscalite_2eme_cg_notes_periodes' %}">Fiscalité</a></li>
+                                          <li><a href="{% url 'correspondance_com_francais_2eme_cg_notes_periodes' %}">C.C.F</a></li>
+                                          <li><a href="{% url 'correspondance_com_anglais_2eme_cg_notes_periodes' %}">C.C.A</a></li>
+                                          <li><a href="{% url 'francais_2eme_cg_notes_periodes' %}">Français</a></li>
+                                          <li><a href="{% url 'informatique_2eme_cg_notes_periodes' %}">Informatique</a></li>
+                                       </ul>
+                                    </li>
+                                </ul>
+                           </li>
+                           
+                                                    <!-- NOTES 3éme Année SC -->
+                           <li class="submenu">
+                                <a href="#"><span>3éme Année SC</span> <span class="menu-arrow"></span></a>
+                                <ul>
+                                    <li class="submenu">
+                                       <a href="#"><span>Cours</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'religion_3eme_sc_notes_periodes' %}">Religion</a></li>
+                                          <li><a href="{% url 'e_v_3eme_sc_notes_periodes' %}">E.V</a></li>
+                                          <li><a href="{% url 'e_c_m_3eme_sc_notes_periodes' %}">E.C.M</a></li>
+                                          <li><a href="{% url 'informatique_3eme_sc_notes_periodes' %}">Informatique</a></li>
+                                          <li><a href="{% url 'chimie_3eme_sc_notes_periodes' %}">Chimie</a></li>
+                                          <li><a href="{% url 'physique_3eme_sc_notes_periodes' %}">Physique</a></li>
+                                          <li><a href="{% url 'francais_3eme_sc_notes_periodes' %}">Français</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Cours</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'education_physique_3eme_sc_notes_periodes' %}">Education physique</a></li>
+                                          <li><a href="{% url 'geographie_3eme_sc_notes_periodes' %}">Géographie</a></li>
+                                          <li><a href="{% url 'histoire_3eme_sc_notes_periodes' %}">Histoire</a></li>
+                                          <li><a href="{% url 'esthetique_3eme_sc_notes_periodes' %}">Esthetique</a></li>
+                                          <li><a href="{% url 'anglais_3eme_sc_notes_periodes' %}">Anglais</a></li>
+                                          <li><a href="{% url 'biologie_3eme_sc_notes_periodes' %}">Biologie</a></li>
+                                          <li><a href="{% url 'mathematiques_3eme_sc_notes_periodes' %}">Mathematiques</a></li>
+                                       </ul>
+                                    </li>
+                                </ul>
+                           </li>
+                                                                <!-- NOTES 3éme Année CG -->
+                           <li class="submenu">
+                                <a href="#"><span>3éme Année CG</span> <span class="menu-arrow"></span></a>
+                                <ul>
+                                    <li class="submenu">
+                                       <a href="#"><span>Cours</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'religion_3eme_cg_notes_periodes' %}">Religion</a></li>
+                                          <li><a href="{% url 'e_v_3eme_cg_notes_periodes' %}">E.V</a></li>
+                                          <li><a href="{% url 'e_c_m_3eme_cg_notes_periodes' %}">E.C.M</a></li>
+                                          <li><a href="{% url 'education_physique_3eme_cg_notes_periodes' %}">Education physique</a></li>
+                                          <li><a href="{% url 'droit_3eme_cg_notes_periodes' %}">Droit</a></li>
+                                          <li><a href="{% url 'geographie_economique_3eme_cg_notes_periodes' %}">Géo economique</a></li>
+                                          <li><a href="{% url 'docom_3eme_cg_notes_periodes' %}">Docom</a></li>
+                                          <li><a href="{% url 'anglais_3eme_cg_notes_periodes' %}">Anglais</a></li>
+                                          <li><a href="{% url 'comptabilite_3eme_cg_notes_periodes' %}">Comptabilite</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Cours</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'math_generale_3eme_cg_notes_periodes' %}">Math.Générale</a></li>
+                                          <li><a href="{% url 'math_financiere_3eme_cg_notes_periodes' %}">Math.Financiere</a></li>
+                                          <li><a href="{% url 'fiscalite_3eme_cg_notes_periodes' %}">Fiscalité</a></li>
+                                          <li><a href="{% url 'correspondance_com_francais_3eme_cg_notes_periodes' %}">C.C.F</a></li>
+                                          <li><a href="{% url 'correspondance_com_anglais_3eme_cg_notes_periodes' %}">C.C.A</a></li>
+                                          <li><a href="{% url 'activites_complementaires_3eme_cg_notes_periodes' %}">Activites complementaires</a></li>
+                                          <li><a href="{% url 'francais_3eme_cg_notes_periodes' %}">Français</a></li>
+                                          <li><a href="{% url 'informatique_3eme_cg_notes_periodes' %}">Informatique</a></li>
+                                       </ul>
+                                    </li>
+                                </ul>
+                           </li>
+                                                            <!-- NOTES 4éme Année SC -->
+                           <li class="submenu">
+                                <a href="#"><span>4éme Année SC</span> <span class="menu-arrow"></span></a>
+                                <ul>
+                                    <li class="submenu">
+                                       <a href="#"><span>Cours</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'religion_4eme_sc_notes_periodes' %}">Religion</a></li>
+                                          <li><a href="{% url 'e_v_4eme_sc_notes_periodes' %}">E.V</a></li>
+                                          <li><a href="{% url 'e_c_m_4eme_sc_notes_periodes' %}">E.C.M</a></li>
+                                          <li><a href="{% url 'informatique_4eme_sc_notes_periodes' %}">informatique</a></li>
+                                          <li><a href="{% url 'chimie_4eme_sc_notes_periodes' %}">Chimie</a></li>
+                                          <li><a href="{% url 'physique_4eme_sc_notes_periodes' %}">Physique</a></li>
+                                          <li><a href="{% url 'francais_4eme_sc_notes_periodes' %}">Français</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Cours</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'education_physique_4eme_sc_notes_periodes' %}">Education physique</a></li>
+                                          <li><a href="{% url 'geographie_4eme_sc_notes_periodes' %}">Géographie</a></li>
+                                          <li><a href="{% url 'histoire_4eme_sc_notes_periodes' %}">Histoire</a></li>
+                                          <li><a href="{% url 'philosophie_4eme_sc_notes_periodes' %}">Philosophie</a></li>
+                                          <li><a href="{% url 'anglais_4eme_sc_notes_periodes' %}">Anglais</a></li>
+                                          <li><a href="{% url 'biologie_4eme_sc_notes_periodes' %}">Biologie</a></li>
+                                          <li><a href="{% url 'mathematiques_4eme_sc_notes_periodes' %}">Mathematiques</a></li>
+                                       </ul>
+                                    </li>
+                                </ul>
+                           </li>
+                                                              <!-- NOTES 4éme Année CG -->
+                           <li class="submenu">
+                                <a href="#"><span>4éme Année CG</span> <span class="menu-arrow"></span></a>
+                                <ul>
+                                    <li class="submenu">
+                                       <a href="#"><span>Cours</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'religion_4eme_cg_notes_periodes' %}">Religion</a></li>
+                                          <li><a href="{% url 'correspondance_com_francais_4eme_cg_notes_periodes' %}">C.C.F</a></li>
+                                          <li><a href="{% url 'correspondance_com_anglais_4eme_cg_notes_periodes' %}">C.C.A</a></li>
+                                          <li><a href="{% url 'deontologie_professionnelle_4eme_cg_notes_periodes' %}">Déontologie pro</a></li>
+                                          <li><a href="{% url 'e_v_4eme_cg_notes_periodes' %}">E.V</a></li>
+                                          <li><a href="{% url 'e_c_m_4eme_cg_notes_periodes' %}">E.C.M</a></li>
+                                          <li><a href="{% url 'education_physique_4eme_cg_notes_periodes' %}">Education physique</a></li>
+                                          <li><a href="{% url 'finances_publique_4eme_cg_notes_periodes' %}">Finances publique</a></li>
+                                          <li><a href="{% url 'fiscalite_4eme_cg_notes_periodes' %}">Fiscalité</a></li>
+                                          <li><a href="{% url 'activites_complementaires_4eme_cg_notes_periodes' %}">Activites</a></li>
+                                       </ul>
+                                    </li>
+                                    <li class="submenu">
+                                       <a href="#"><span>Cours</span> <span class="menu-arrow"></span></a>
+                                       <ul>
+                                          <li><a href="{% url 'droit_4eme_cg_notes_periodes' %}">Droit</a></li>
+                                          <li><a href="{% url 'economic_de_developpement_4eme_cg_notes_periodes' %}">Economic de dév</a></li>
+                                          <li><a href="{% url 'math_generale_4eme_cg_notes_periodes' %}">Math.Générale</a></li>
+                                          <li><a href="{% url 'organisation_des_entreprises_4eme_cg_notes_periodes' %}">Organisation des entreprises</a></li>
+                                          <li><a href="{% url 'anglais_4eme_cg_notes_periodes' %}">Anglais</a></li>
+                                          <li><a href="{% url 'comptabilite_analytique_4eme_cg_notes_periodes' %}">Comptabilité analytique</a></li>
+                                          <li><a href="{% url 'francais_4eme_cg_notes_periodes' %}">Français</a></li>
+                                          <li><a href="{% url 'informatique_4eme_cg_notes_periodes' %}">Informatique</a></li>
+                                          <li><a href="{% url 'comptabilite_generale_4eme_cg_notes_periodes' %}">Comptabilité generale</a></li>
+                                          <li><a href="{% url 'pratique_professionnelle_4eme_cg_notes_periodes' %}">Pratique professionnelle</a></li>
+                                       </ul>
+                                    </li>
+                                </ul>
+                           </li>
+                        </ul>
+                     </li>
+                                               <!--   LA TOTALITER DES NOTES POUR LES EXAMENS ET PERIODES   -->
+
+                     <li class="submenu">
+                        <a href="#"><i class="fas fa-book"></i> <span> Totaliter des notes</span> <span class="menu-arrow"></span></a>
+                        <ul>
+                                                 <!-- Cours de 7éme Année -->
+                              <li><a href="{% url 'calcule_des_notes_des_periodes_7eme' %}">7eme année</a></li>                             
+                              <li><a href="{% url 'calcule_des_notes_des_periodes_8eme' %}">8eme année</a></li>
+                              <li><a href="{% url 'calcule_des_notes_des_periodes_1ere_sc' %}">1ere année SC</a></li>
+                              <li><a href="{% url 'calcule_des_notes_des_periodes_1ere_cg' %}">1ere année CG</a></li>
+                              <li><a href="{% url 'calcule_des_notes_des_periodes_2eme_sc' %}">2eme année SC</a></li>
+                              <li><a href="{% url 'calcule_des_notes_des_periodes_2eme_cg' %}">2eme année CG</a></li>
+                              <li><a href="{% url 'calcule_des_notes_des_periodes_3eme_sc' %}">3eme année SC</a></li>
+                              <li><a href="{% url 'calcule_des_notes_des_periodes_3eme_cg' %}">3eme année CG</a></li>
+                              <li><a href="{% url 'calcule_des_notes_des_periodes_4eme_sc' %}">4eme année SC</a></li>
+                              <li><a href="{% url 'calcule_des_notes_des_periodes_4eme_cg' %}">4eme année CG</a></li>
+                        </ul>
+                     </li>
+                     <li class="submenu">
+                        <a href="#"><i class="fas fa-dollar-sign"></i> <span> Paiement</span> <span class="menu-arrow"></span></a>
+                        <ul>
+                                                 <!-- Cours de 7éme Année -->
+                              <li><a href="{% url 'frais_scolaires_7eme_annee' %}">7eme année</a></li>                             
+                              <li><a href="{% url 'frais_scolaires_8eme_annee' %}">8eme année</a></li>
+                              <li><a href="{% url 'frais_scolaires_1ere_SC' %}">1ere année SC</a></li>
+                              <li><a href="{% url 'frais_scolaires_1ere_CG' %}">1ere année CG</a></li>
+                              <li><a href="{% url 'frais_scolaires_2eme_SC' %}">2eme année SC</a></li>
+                              <li><a href="{% url 'frais_scolaires_2eme_CG' %}">2eme année CG</a></li>
+                              <li><a href="{% url 'frais_scolaires_3eme_SC' %}">3eme année SC</a></li>
+                              <li><a href="{% url 'frais_scolaires_3eme_CG' %}">3eme année CG</a></li>
+                              <li><a href="{% url 'frais_scolaires_4eme_SC' %}">4eme année SC</a></li>
+                              <li><a href="{% url 'frais_scolaires_4eme_CG' %}">4eme année CG</a></li>
+                        </ul>
+                     </li>
+                     <li class="menu-title">
+                        <span>Management</span>
+                     </li>
+                     <li class="submenu">
+                        <a href="#"><i class="fas fa-users"></i> <span> Gérer le systeme</span> <span class="menu-arrow"></span></a>
+                        <ul>
+                           <li class="submenu">
+                              <a href="#"><span> Permissions</span> <span class="menu-arrow"></span></a>
+                              <ul>
+                                 <li><a href="{% url 'permition_7eme' %}">7eme année</a></li>
+                                 <li><a href="{% url 'permition_8eme' %}">8eme année</a></li>
+                                 <li><a href="{% url 'permition_1ere_sc' %}">1ére année SC</a></li>
+                                 <li><a href="{% url 'permition_1ere_cg' %}">1ére année CG</a></li>
+                                 <li><a href="{% url 'permition_2eme_sc' %}">2eme année SC</a></li>
+                                 <li><a href="{% url 'permition_2eme_cg' %}">2eme année CG</a></li>
+                                 <li><a href="{% url 'permition_3eme_sc' %}">3eme année SC</a></li>
+                                 <li><a href="{% url 'permition_3eme_cg' %}">3eme année CG</a></li>
+                                 <li><a href="{% url 'permition_4eme_sc' %}">4eme année SC</a></li>
+                                 <li><a href="{% url 'permition_4eme_cg' %}">4eme année CG</a></li>
+                              </ul>
+                              <li><a href="{% url 'frais_a_payer' %}">Frais scolaires</a></li>
+                              <li><a href="{% url 'comptable' %}">Comptable</a></li>
+                              <li><a href="{% url 'titulaire' %}">Titulaires</a></li>
+                              <li><a href="{% url 'utilisateurs' %}">Utilisateurs</a></li>
+                           </li>
+                        </ul>
+                     </li>
+                     <li>
+                        <a href="{% url 'annee_scolaires' %}"><i class="fas fa-graduation-cap"></i> <span> Années scolaires</span></a>
+                     </li>
+                     <li>
+                        <a href="{% url 'semestres' %}"><i class="fab fa-scribd"></i> <span>Semestres</span></a>
+                     </li>
+                     <li>
+                        <a href="{% url 'periodes' %}"><i class="fas fa-weight"></i> <span>Périodes</span></a>
+                     </li>
+                     <li class="submenu">
+                        <a href="#"><i class="fas fa-shield-alt"></i> <span> Authentification </span> <span class="menu-arrow"></span></a>
+                        <ul>
+                           <li><a href="{% url 'changer_mot_de_passe_user_connecter' %}">Changer le mot de passe</a></li>
+                           
+                        </ul>
+                     </li>
+               </div>
+            </div>
+         </div>
+         {% block body %}
+
+         {% endblock %}

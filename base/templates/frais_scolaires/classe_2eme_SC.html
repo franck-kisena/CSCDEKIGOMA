@@ -1,0 +1,81 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block body %}
+         <div class="page-wrapper">
+            <div class="content container-fluid">
+               <div class="page-header">
+                  <div class="row align-items-center">
+                     <div class="col">
+                        <h3 class="page-title">Paiement/2éme année SC</h3>
+                     </div>
+                     <div class="col-auto text-right float-right ml-auto">
+                        <a href="{% url 'frais_scolaires_2eme_sc' %}" class="btn btn-primary"><i class="fas fa-plus"></i></a>
+                     </div>
+                  </div>
+               </div>
+               {% if messages %}
+               <ul class="messages d-flex justify-content-center">
+                   {% for message in messages %}
+                   <li class="text-danger">{{message}}</li>
+                   {% endfor %}
+               </ul>
+              {% endif %}
+               <div class="row">
+                  <div class="col-sm-12">
+                     {% if frais_scolaires %}
+                     <div class="card card-table card border-primary">
+                        <div class="card-body">
+                           <div class="table-responsive">
+                              <table class="table table-hover table-center mb-0">
+                                 <thead class="bg bg-info">
+                                    <tr>
+                                        <th>Nom</th>
+                                        <th>Postnom</th>
+                                        <th>Prenom</th>
+                                        <th>Montant Payer</th>
+                                        <th>Date</th>
+                                        <th>Dette</th>
+                                        <th>Semestre</th>
+                                        <th>Classe</th>
+                                        <th>Action</th>
+                                    </tr>
+                                 </thead>
+                                 <tbody>
+                                    {% for frais_scolaire in frais_scolaires %}
+                                    <tr>
+                                        <td>{{ frais_scolaire.eleve.nom }}</td>
+                                        <td>{{ frais_scolaire.eleve.postnom }}</td>
+                                        <td>{{ frais_scolaire.eleve.prenom }}</td>
+                                        <td>{{ frais_scolaire.montant_payer }} Tsh</td>
+                                        <td>{{ frais_scolaire.date_de_paiement }}</td>
+                                        <td>{{ frais_scolaire.reste_a_payer }} Tsh</td>
+                                        <td>{{ frais_scolaire.semestre }}</td>
+                                        <td>{{ frais_scolaire.eleve.classe }}</td>
+                                        <td><a href="{% url 'modifie_frais_scolaire_2eme_sc' frais_scolaire.eleve_id %}" class="btn btn-primary"><i class="far fa-edit"></i></a></td>
+                                    </tr>
+                                    {% endfor %}
+                                 </tbody>
+                              </table>
+                           </div>
+                        </div>
+                     </div>
+                     {% else %}
+                        <h4 class="alert alert-primary ms-4 me-4">Pas d'info</h4>
+                     {% endif %}
+                  </div>
+               </div>
+            </div>
+            <footer class="d-flex justify-content-center">
+               <span>copyright &copy;  <script>document.write(new Date().getFullYear())</script> csc de kigoma.</span>
+            </footer>
+         </div>
+      </div>
+      <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+      <script src="{% static 'js/popper.min.js' %}"></script>
+      <script src="{% static 'plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+      <script src="{% static 'plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+      <script src="{% static 'plugins/datatables/datatables.min.js' %}"></script>
+      <script src="{% static 'js/script.js' %}"></script>
+   </body>
+</html>
+{% endblock %}

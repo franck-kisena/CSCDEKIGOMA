@@ -1,0 +1,86 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block body %}
+         <div class="page-wrapper">
+            <div class="content container-fluid">
+               <div class="page-header">
+                  <div class="row align-items-center">
+                     <div class="col">
+                        <h3 class="page-title">Liste des eleves</h3>
+                     </div>
+                     <div class="col-auto text-right float-right ml-auto">
+                        <a href="{% url 'liste_des_eleves_pdf' %}" class="btn btn-outline-primary mr-2"><i class="fas fa-download"></i>Générez</a>
+                        <a href="{% url 'ajouter_un_eleve' %}" class="btn btn-primary"><i class="fas fa-plus"></i></a>
+                     </div>
+                  </div>
+               </div>
+               {% if messages %}
+               <ul class="messages d-flex justify-content-center">
+                   {% for message in messages %}
+                   <li class="text-danger">{{message}}</li>
+                   {% endfor %}
+               </ul>
+              {% endif %}
+               <div class="row">
+                  <div class="col-sm-12">
+                     {% if les_eleves %}
+                     <div class="card card-table card border-primary">
+                        <div class="card-body">
+                           <div class="table-responsive">
+                              <table class="table table-hover table-center mb-0">
+                                 <thead class="bg bg-info">
+                                    <tr>
+                                       <th>Nom</th>
+                                       <th>Postnom</th>
+                                       <th>Prenom</th>
+                                       <th>Sexe</th>
+                                       <th>Date de naissance</th>
+                                       <th>Lieu</th>
+                                       <th>Habite à</th>
+                                       <th>Nationnaliter</th>
+                                       <th>Numéro</th>
+                                       <th>Classe</th>
+                                       <th class="text-right">Action</th>
+                                    </tr>
+                                 </thead>
+                                 <tbody>
+                                    {% for eleve in les_eleves %}
+                                    <tr>
+                                       <td>{{ eleve.nom }}</td>
+                                       <td>{{ eleve.postnom|upper }}</td>
+                                       <td>{{ eleve.prenom }}</td>
+                                       <td>{{ eleve.get_sexe_display }}</td>
+                                       <td>{{ eleve.date_de_naissance }}</td>
+                                       <td>{{ eleve.nationnaliter }}</td>
+                                       <td>{{ eleve.lieu_de_naissance }}</td>
+                                       <td>{{ eleve.habite }}</td>
+                                       <td>{{ eleve.numero }}</td>
+                                       <td>{{ eleve.classe }}</td>
+                                       <td><a href="{% url 'modifie_un_eleve' eleve.id %}" class="btn btn-primary"><i class="far fa-edit"></i></a></td>
+                                    </tr>
+                                    {% endfor %}
+                                 </tbody>
+                              </table>
+                           </div>
+                        </div>
+                     </div>
+                     {% else %}
+                        <h4 class="alert alert-primary ms-4 me-4">Pas d'info</h4>
+                     {% endif %}
+                  </div>
+               </div>
+            </div>
+            <footer class="d-flex justify-content-center">
+               <span>copyright &copy;  <script>document.write(new Date().getFullYear())</script> csc de kigoma.</span>
+            </footer>
+         </div>
+      </div>
+      <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+      <script src="{% static 'js/popper.min.js' %}"></script>
+      <script src="{% static 'plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+      <script src="{% static 'plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+      <script src="{% static 'plugins/datatables/datatables.min.js' %}"></script>
+      <script src="{% static 'js/script.js' %}"></script>
+   </body>
+</html>
+{% endblock %}

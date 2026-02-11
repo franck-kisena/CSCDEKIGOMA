@@ -1,0 +1,79 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block body %}
+         <div class="page-wrapper">
+            <div class="content container-fluid">
+               <div class="page-header">
+                  <div class="row align-items-center">
+                     <div class="col">
+                        <h3 class="page-title">Permitions</h3>
+                     </div>
+                     <div class="col-auto text-right float-right ml-auto">
+                        <a href="{% url 'donner_des_permitions_pour_4eme_sc' %}" class="btn btn-primary"><i class="fas fa-plus"></i></a>
+                     </div>
+                  </div>
+               </div>
+               {% if messages %}
+               <ul class="messages d-flex justify-content-center">
+                   {% for message in messages %}
+                   <li class="" style="color: darkgreen;">{{message}}</li>
+                   {% endfor %}
+               </ul>
+              {% endif %}
+               <div class="row">
+                  <div class="col-sm-12">
+                     {% if permitions %}
+                     <div class="card card-table card border-primary">
+                        <div class="card-body">
+                           <div class="table-responsive">
+                              <table class="table table-hover table-center mb-0">
+                                 <thead class="bg bg-info">
+                                    <tr>
+                                       <th>Noms du professeur</th>
+                                       <th>Cours</th>
+                                       <th>Classe</th>
+                                       <th>Action</th>
+                                    </tr>
+                                 </thead>
+                                 <tbody>
+                                    {% for permition in permitions %}
+                                    <tr>
+                                       <td>{{permition.professeur.first_name}} {{permition.professeur.last_name}} {{permition.professeur.prenom}}</td>
+                                       <td>{{permition.cours}}</td>
+                                       <td>{{permition.classe}}</td>
+                                       <td>
+                                          <div>
+                                             <form method="POST" action="{% url 'suprimer_ce_permition_4eme_sc' permition.id %}">
+                                                {% csrf_token %}
+                                                <button class="btn btn-danger rounded-4 " type="submit" value="delete">
+                                                <i class="fas fa-light fa-trash fa-0x text-gray-300 px-2 row"></i></button>
+                                             </form>
+                                          </div>   
+                                       </td>
+                                    </tr>
+                                    {% endfor %}
+                                 </tbody>
+                              </table>
+                           </div>
+                        </div>
+                     </div>
+                     {% else %}
+                        <h4 class="alert alert-primary ms-4 me-4">Pas d'info</h4>
+                     {% endif %}
+                  </div>
+               </div>
+            </div>
+            <footer class="d-flex justify-content-center">
+               <span>copyright &copy;  <script>document.write(new Date().getFullYear())</script> csc de kigoma.</span>
+            </footer>
+         </div>
+      </div>
+      <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+      <script src="{% static 'js/popper.min.js' %}"></script>
+      <script src="{% static 'plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+      <script src="{% static 'plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+      <script src="{% static 'plugins/datatables/datatables.min.js' %}"></script>
+      <script src="{% static 'js/script.js' %}"></script>
+   </body>
+</html>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block body %}
+         <div class="page-wrapper">
+            <div class="content container-fluid">
+               <div class="page-header">
+                  <div class="row align-items-center">
+                     <div class="col">
+                        <h3 class="page-title">Comptable</h3>
+                     </div>
+                     <div class="col-auto text-right float-right ml-auto">
+                        <a href="{% url 'ajouter_un_comptable' %}" class="btn btn-primary"><i class="fas fa-plus"></i></a>
+                     </div>
+                  </div>
+               </div>
+               {% if messages %}
+               <ul class="messages d-flex justify-content-center">
+                   {% for message in messages %}
+                   <li class="text-danger">{{message}}</li>
+                   {% endfor %}
+               </ul>
+              {% endif %}
+               <div class="row">
+                  <div class="col-sm-12">
+                     {% if comptables %}
+                     <div class="card card-table card border-primary">
+                        <div class="card-body">
+                           <div class="table-responsive">
+                              <table class="table table-hover table-center mb-0">
+                                 <thead class="bg bg-info">
+                                    <tr>
+                                       <th>Nom</th>
+                                       <th>Postnom</th>
+                                       <th>Prenom</th>
+                                       <th>Comptable</th>
+                                       <th>Action</th>
+                                    </tr>
+                                 </thead>
+                                 <tbody>
+                                    {% for comptable in comptables %}
+                                    <tr>
+                                       <td>{{ comptable.professeur.first_name }}</td>
+                                       <td>{{ comptable.professeur.last_name }}</td>
+                                       <td>{{ comptable.professeur.prenom }}</td>
+                                        <td>
+                                          {% if comptable.comptable %}
+                                             <span class="badge rounded-pill bg-info text-white"><i class="fa fa-regular fa-check"></i></span>
+                                          {% else %}
+                                             <span class="badge rounded-pill bg-danger text-white"><i class="fas fa-times"></i></span>
+                                          {% endif %}
+                                       </td>
+                                       <td>
+                                        <a href="{% url 'modifier_le_comptable' comptable.id %}" class="btn btn-primary"><i class="fas fa-plus"></i></a></td>
+                                    </tr>
+                                    {% endfor %}
+                                 </tbody>
+                              </table>
+                           </div>
+                        </div>
+                     </div>
+                     {% else %}
+                        <h4 class="alert alert-primary ms-4 me-4">Pas d'info</h4>
+                     {% endif %}
+                  </div>
+               </div>
+            </div>
+           
+         </div>
+      </div>
+      <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+      <script src="{% static 'js/popper.min.js' %}"></script>
+      <script src="{% static 'plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+      <script src="{% static 'plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+      <script src="{% static 'plugins/datatables/datatables.min.js' %}"></script>
+      <script src="{% static 'js/script.js' %}"></script>
+   </body>
+</html>
+{% endblock %}

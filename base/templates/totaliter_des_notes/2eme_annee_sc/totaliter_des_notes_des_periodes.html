@@ -1,0 +1,90 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block body %}
+         <div class="page-wrapper">
+            <div class="content container-fluid">
+               <div class="page-header">
+                  <div class="row align-items-center">
+                     <div class="col">
+                        <h3 class="page-title">2eme SC/Totaliter des notes pour les periodes</h3>
+                        <span>Pour la {{periode}}</span>
+                        <ul class="breadcrumb">
+                           <li class="breadcrumb-item active"></li>
+                        </ul>
+                     </div>
+                     <div class="col-auto text-right float-right ml-auto">
+                        <a href="{% url 'calcule_des_notes_des_examens_2eme_sc' %}" class="btn btn-primary mr-2"><i class=""></i>Pour les Examen</a>
+                        <a href="{% url 'totaliter_des_notes_2eme_annee_sc_pdf_periodes' %}" class="btn btn-outline-primary mr-2"><i class="fas fa-download"></i>Générez</a>
+                     </div>
+                  </div>
+               </div>
+               {% if messages %}
+               <ul class="messages d-flex justify-content-center">
+                   {% for message in messages %}
+                   <li class="text-warning">{{message}}</li>
+                   {% endfor %}
+               </ul>
+              {% endif %}
+               <div class="row">
+                  <div class="col-sm-12">
+                     {% if totaliter_des_notes %}
+                     <div class="card card-table card border-primary">
+                        <div class="card-body">
+                           <div class="table-responsive">
+                              <table class="table table-hover table-center mb-0">
+                                 <thead class="bg bg-info">
+                                    <tr>
+                                       <th>Nom</th>
+                                       <th>Postnom</th>
+                                       <th>Prenom</th>
+                                       <th>Mathes</th>
+                                       <th>S.v.t</th>
+                                       <th>Sc phy et Tic</th>
+                                       <th>Langues</th>
+                                       <th>Uni social et env</th>
+                                       <th>Dev perso</th>
+                                       <th>Totaux</th>
+                                       <th>Pourcentage</th>
+                                    </tr>
+                                 </thead>
+                                 <tbody>
+                                    {% for note in totaliter_des_notes %}
+                                    <tr>
+                                       <td>{{ note.eleve.nom|upper }}</td>
+                                       <td>{{ note.eleve.postnom|upper }}</td>
+                                       <td>{{ note.eleve.prenom }}</td>
+                                       <td>{{ note.total_notes_mathes }}</td>
+                                       <td>{{ note.total_notes_s_v_t }}</td>
+                                       <td>{{ note.total_notes_sc_phy_tech_tic }}</td>
+                                       <td>{{ note.total_notes_langues }}</td>
+                                       <td>{{ note.total_notes_univers_social_et_env }}</td>
+                                       <td>{{ note.total_notes_dev_personnel }}</td>
+                                       <td>{{ note.total_notes }}</td>
+                                       <td>{{ note.pourcentage }} %</td>
+                                    </tr>
+                                    {% endfor %}
+                                 </tbody>
+                              </table>
+                           </div>
+                        </div>
+                     </div>
+                     {% else %}
+                        <h4 class="alert alert-primary ms-4 me-4">Pas d'info</h4>
+                     {% endif %}
+                  </div>
+               </div>
+            </div>
+            <footer class="d-flex justify-content-center">
+               <span>copyright &copy;  <script>document.write(new Date().getFullYear())</script> csc de kigoma.</span>
+            </footer>
+         </div>
+      </div>
+      <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+      <script src="{% static 'js/popper.min.js' %}"></script>
+      <script src="{% static 'plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+      <script src="{% static 'plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+      <script src="{% static 'plugins/datatables/datatables.min.js' %}"></script>
+      <script src="{% static 'js/script.js' %}"></script>
+   </body>
+</html>
+{% endblock %}

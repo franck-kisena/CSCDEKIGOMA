@@ -1,0 +1,87 @@
+{% extends 'base/base.html' %}
+{% load static %}
+{% block body %}
+         <div class="page-wrapper">
+            <div class="content container-fluid">
+               <div class="page-header">
+                  <div class="row align-items-center">
+                     <div class="col">
+                        <h3 class="page-title">1ere CG/cours Comptabilite</h3>
+                        <span>Notes pour {{periode}}</span>
+                        <ul class="breadcrumb">
+                           <li class="breadcrumb-item active"></li>
+                        </ul>
+                     </div>
+                     <div class="col-auto text-right float-right ml-auto">
+                        <a href="{% url 'comptabilite_1ere_cg_notes_examens' %}" class="btn btn-primary mr-2"><i class=""></i>Notes Examen</a>
+                        <a href="{% url 'comptabilite_1ere_cg_pdf_pour_periode' %}" class="btn btn-outline-primary mr-2"><i class="fas fa-download"></i>Générez</a>
+                        <a href="{% url 'ajouter_notes_comptabilite_1ere_cg_pour_periodes' %}" class="btn btn-primary"><i class="fas fa-plus"></i></a>
+                     </div>
+                  </div>
+               </div>
+               {% if messages %}
+               <ul class="messages d-flex justify-content-center">
+                   {% for message in messages %}
+                   <li class="text-warning">{{message}}</li>
+                   {% endfor %}
+               </ul>
+              {% endif %}
+               <div class="row">
+                  <div class="col-sm-12">
+                     {% if notes %}
+                     <div class="card card-table card border-primary">
+                        <div class="card-body">
+                           <div class="table-responsive">
+                              <table class="table table-hover table-center mb-0">
+                                 <thead class="bg bg-info">
+                                    <tr>
+                                       <th>Nom</th>
+                                       <th>Postnom</th>
+                                       <th>Prenom</th>
+                                       <th>Interro n°1</th>
+                                       <th>Interro n°2</th>
+                                       <th>Interro n°3</th>
+                                       <th>Interro n°4</th>
+                                       <th>Total</th>
+                                       <th>Action</th>
+                                    </tr>
+                                 </thead>
+                                 <tbody>
+                                    {% for note in notes %}
+                                    <tr>
+                                       <td>{{ note.eleve.nom|upper }}</td>
+                                       <td>{{ note.eleve.postnom|upper }}</td>
+                                       <td>{{ note.eleve.prenom }}</td>
+                                       <td>{{ note.interro_1 }}</td>
+                                       <td>{{ note.interro_2 }}</td>
+                                       <td>{{ note.interro_3 }}</td>
+                                       <td>{{ note.interro_4 }}</td>
+                                       <td>{{ note.total }}</td>
+                                       <td><a href="{% url 'modifie_notes_de_eleve_comptabilite_1ere_cg_pour_periodes' note.eleve.id %}" class="btn btn-primary"><i class="far fa-edit"></i></a></td>
+                                    </tr>
+                                    {% endfor %}
+                                 </tbody>
+                              </table>
+                           </div>
+                        </div>
+                     </div>
+                     {% else %}
+                        <h4 class="alert alert-primary ms-4 me-4">Pas d'info</h4>
+                     {% endif %}
+                  </div>
+               </div>
+            </div>
+            <footer class="d-flex justify-content-center">
+               <span>copyright &copy;  <script>document.write(new Date().getFullYear())</script> csc de kigoma.</span>
+            </footer>
+         </div>
+      </div>
+      <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+      <script src="{% static 'js/popper.min.js' %}"></script>
+      <script src="{% static 'plugins/bootstrap/js/bootstrap.min.js' %}"></script>
+      <script src="{% static 'plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+      <script src="{% static 'plugins/datatables/datatables.min.js' %}"></script>
+      <script src="{% static 'js/script.js' %}"></script>
+   </body>
+</html>
+{% endblock %}
