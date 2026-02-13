@@ -101,7 +101,7 @@
                   <span class="user-img"><img class="rounded-circle" src="{% if user.image_de_profil %}
                         {{user.image_de_profil.url}} 
                      {% else %} 
-                        {% static 'img/cscimage.jpg' %} 
+                        {% static 'img/user.jpg' %} 
                      {% endif %}" width="31" alt="{{user.get_profession_display}}"></span>
                   </a>
                   <div class="dropdown-menu">
@@ -110,7 +110,7 @@
                            <img class="rounded-circle" src="{% if user.image_de_profil %} 
                               {{user.image_de_profil.url}} 
                            {% else %} 
-                              {% static 'img/cscimage.jpg' %} 
+                              {% static 'img/user.jpg' %}  
                            {% endif %}" width="31" alt="{{user.get_profession_display}}">
                         </div>
                         <div class="user-text">
@@ -599,22 +599,6 @@
                               <li><a href="{% url 'calcule_des_notes_des_periodes_4eme_cg' %}">4eme année CG</a></li>
                         </ul>
                      </li>
-                     <li class="submenu">
-                        <a href="#"><i class="fas fa-dollar-sign"></i> <span> Paiement</span> <span class="menu-arrow"></span></a>
-                        <ul>
-                                                 <!-- Cours de 7éme Année -->
-                              <li><a href="{% url 'frais_scolaires_7eme_annee' %}">7eme année</a></li>                             
-                              <li><a href="{% url 'frais_scolaires_8eme_annee' %}">8eme année</a></li>
-                              <li><a href="{% url 'frais_scolaires_1ere_SC' %}">1ere année SC</a></li>
-                              <li><a href="{% url 'frais_scolaires_1ere_CG' %}">1ere année CG</a></li>
-                              <li><a href="{% url 'frais_scolaires_2eme_SC' %}">2eme année SC</a></li>
-                              <li><a href="{% url 'frais_scolaires_2eme_CG' %}">2eme année CG</a></li>
-                              <li><a href="{% url 'frais_scolaires_3eme_SC' %}">3eme année SC</a></li>
-                              <li><a href="{% url 'frais_scolaires_3eme_CG' %}">3eme année CG</a></li>
-                              <li><a href="{% url 'frais_scolaires_4eme_SC' %}">4eme année SC</a></li>
-                              <li><a href="{% url 'frais_scolaires_4eme_CG' %}">4eme année CG</a></li>
-                        </ul>
-                     </li>
                      <li class="menu-title">
                         <span>Management</span>
                      </li>
@@ -635,8 +619,6 @@
                                  <li><a href="{% url 'permition_4eme_sc' %}">4eme année SC</a></li>
                                  <li><a href="{% url 'permition_4eme_cg' %}">4eme année CG</a></li>
                               </ul>
-                              <li><a href="{% url 'frais_a_payer' %}">Frais scolaires</a></li>
-                              <li><a href="{% url 'comptable' %}">Comptable</a></li>
                               <li><a href="{% url 'titulaire' %}">Titulaires</a></li>
                               <li><a href="{% url 'utilisateurs' %}">Utilisateurs</a></li>
                            </li>

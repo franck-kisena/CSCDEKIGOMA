@@ -1,8 +1,8 @@
 from django.urls import path
 from csc_kigoma import settings
 from django.conf.urls.static import static
-from .views import (inscription,nouveau_mot_de_passe_compler,profile,connection,quitter,modifie_profile,tableau_de_bord,documentation,permition_1ere_cg,permition_1ere_sc,permition_2eme_cg,permition_2eme_sc,permition_3eme_cg,permition_3eme_sc,permition_4eme_cg,permition_4eme_sc,permition_7eme,permition_8eme,ajouter_un_eleve,utilisateurs,periodes,semestres,annee_scolaire,cree_une_annee_scolaire,modifie_une_annee_scolaire,cree_une_semestre,modifie_une_semestre,frais_scolaires_1ere_cg,frais_scolaires_1ere_sc,frais_scolaires_2eme_cg,frais_scolaires_2eme_sc,frais_scolaires_3eme_cg,frais_scolaires_3eme_sc,frais_scolaires_4eme_cg,frais_scolaires_4eme_sc,frais_scolaires_8eme,modifie_frais_scolaire_1ere_cg,modifie_frais_scolaire_1ere_sc,modifie_frais_scolaire_2eme_cg,modifie_frais_scolaire_2eme_sc,modifie_frais_scolaire_3eme_cg,modifie_frais_scolaire_3eme_sc,modifie_frais_scolaire_4eme_cg,modifie_frais_scolaire_4eme_sc,modifie_frais_scolaire_8eme,
-                    modifie_une_periode,bar_de_recherche,nouveau_mot_de_passe,suprimer_utilisateur,ajouter_detail_interros,ajouter_detail_examens,modifie_detail_examens,modifie_detail_interros,modifie_frais_scolaire_a_payer,changer_mot_de_passe_user_connecter,changer_le_mot_de_passe_par_email,frais_scolaire_a_payer,frais_a_payer,erreur_access_refuser,comptable,ajouter_un_comptable,titulaire,ajouter_un_titulaire,suprimer_ce_titulaire,suprimer_ce_permition_7eme,donner_des_permitions_pour_2eme_cg,donner_des_permitions_pour_2eme_sc,donner_des_permitions_pour_3eme_cg,donner_des_permitions_pour_3eme_sc,donner_des_permitions_pour_4eme_cg,donner_des_permitions_pour_4eme_sc,suprimer_ce_permition_2eme_cg,suprimer_ce_permition_2eme_sc,suprimer_ce_permition_3eme_cg,suprimer_ce_permition_3eme_sc,suprimer_ce_permition_4eme_cg,suprimer_ce_permition_4eme_sc,suprimer_ce_permition_1ere_cg,suprimer_ce_permition_1ere_sc,donner_des_permitions_pour_1ere_cg,donner_des_permitions_pour_1ere_sc,suprimer_ce_permition_8eme,donner_des_permitions_pour_8eme,modifier_le_comptable,erreur_access,modifie_frais_scolaire_7eme,donner_des_permitions_pour_7eme,frais_scolaires_7eme_annee,frais_scolaires_1ere_CG,frais_scolaires_1ere_SC,frais_scolaires_2eme_CG,frais_scolaires_2eme_SC,frais_scolaires_3eme_CG,frais_scolaires_3eme_SC,frais_scolaires_4eme_CG,frais_scolaires_4eme_SC,frais_scolaires_8eme_annee,frais_scolaires_7eme,cree_une_periode,liste_des_eleves,modifie_un_eleve,liste_des_eleves_pdf)
+from .views import (inscription,nouveau_mot_de_passe_compler,profile,connection,quitter,modifie_profile,tableau_de_bord,documentation,permition_1ere_cg,permition_1ere_sc,permition_2eme_cg,permition_2eme_sc,permition_3eme_cg,permition_3eme_sc,permition_4eme_cg,permition_4eme_sc,permition_7eme,permition_8eme,ajouter_un_eleve,utilisateurs,periodes,semestres,annee_scolaire,cree_une_annee_scolaire,modifie_une_annee_scolaire,cree_une_semestre,modifie_une_semestre,
+                    modifie_une_periode,bar_de_recherche,nouveau_mot_de_passe,suprimer_utilisateur,ajouter_detail_interros,ajouter_detail_examens,modifie_detail_examens,modifie_detail_interros,changer_mot_de_passe_user_connecter,changer_le_mot_de_passe_par_email,erreur_access_refuser,titulaire,ajouter_un_titulaire,suprimer_ce_titulaire,suprimer_ce_permition_7eme,donner_des_permitions_pour_2eme_cg,donner_des_permitions_pour_2eme_sc,donner_des_permitions_pour_3eme_cg,donner_des_permitions_pour_3eme_sc,donner_des_permitions_pour_4eme_cg,donner_des_permitions_pour_4eme_sc,suprimer_ce_permition_2eme_cg,suprimer_ce_permition_2eme_sc,suprimer_ce_permition_3eme_cg,suprimer_ce_permition_3eme_sc,suprimer_ce_permition_4eme_cg,suprimer_ce_permition_4eme_sc,suprimer_ce_permition_1ere_cg,suprimer_ce_permition_1ere_sc,donner_des_permitions_pour_1ere_cg,donner_des_permitions_pour_1ere_sc,suprimer_ce_permition_8eme,donner_des_permitions_pour_8eme,erreur_access,donner_des_permitions_pour_7eme,cree_une_periode,liste_des_eleves,modifie_un_eleve,liste_des_eleves_pdf)
 
 from classe_7eme_annee.views import (algebre_7eme_pdf_pour_examens,totaliter_des_notes_7eme_annee_pdf_examens,algebre_7eme_pdf_pour_periode,ajouter_notes_arthmetique_7eme_pour_examens,ajouter_notes_botanique_7eme_pour_examens,modifie_notes_statistique_7eme_pour_examens,religion_7emenotes_periodes,modifie_notes_anatomie_7eme_pour_examens,modifie_notes_education_physique_7eme_pour_examens,modifie_notes_francais_7eme_pour_examens,dessin_7emenotes_periodes,science_physique_7emenotes_periodes,musique_7emenotes_periodes,geometrie_7emenotes_periodes,education_physique_7emenotes_periodes,botanique_7emenotes_periodes,arthmetique_7emenotes_periodes,ajouter_notes_algebre_7eme_pour_periodes,ajouter_notes_e_c_m_7eme_pour_periodes,ajouter_notes_e_v_7eme_pour_periodes,ajouter_notes_education_physique_7eme_pour_periodes,ajouter_notes_francais_7eme_pour_periodes,ajouter_notes_geographie_7eme_pour_periodes,modifie_notes_e_c_m_7eme_pour_examens
                     ,ajouter_notes_geometrie_7eme_pour_periodes,totaliter_des_notes_7eme_annee_pdf_periodes,modifie_notes_algebre_7eme_pour_examens,ajouter_notes_dessin_7eme_pour_examens,ajouter_notes_e_c_m_7eme_pour_examens,algebre_7emenotes_examens,anatomie_7emenotes_examens,anglais_7emenotes_examens,arthmetique_7emenotes_examens,e_v_7emenotes_examens,modifie_notes_musique_7eme_pour_periodes,modifie_notes_religion_7eme_pour_periodes,modifie_notes_informatique_7eme_pour_periodes,modifie_notes_statistique_7eme_pour_periodes,zoologie_7emenotes_examens,dessin_7emenotes_examens,e_c_m_7emenotes_examens,musique_7emenotes_examens,francais_7emenotes_examens,histoire_7emenotes_examens,modifie_notes_dessin_7eme_pour_examens,modifie_notes_geographie_7eme_pour_examens,modifie_notes_geometrie_7eme_pour_examens,modifie_notes_histoire_7eme_pour_examens,
@@ -107,12 +107,6 @@ urlpatterns = [
     path('titulaires/', titulaire, name="titulaire"),
     path('ajouter-un-titulaire/', ajouter_un_titulaire, name="ajouter_un_titulaire"),
     path('suprimer-ce-titulaire/<int:id>/', suprimer_ce_titulaire, name="suprimer_ce_titulaire"),
-    path('comptable/', comptable, name="comptable"),
-    path('frais-a-payer/', frais_a_payer, name="frais_a_payer"),
-    path('frais-scolaire-a-payer/', frais_scolaire_a_payer, name="frais_scolaire_a_payer"),
-    path('modifie-frais-scolaire-a-payer/<int:id>/', modifie_frais_scolaire_a_payer, name="modifie_frais_scolaire_a_payer"),
-    path('ajouter-un-comptable/', ajouter_un_comptable, name="ajouter_un_comptable"),
-    path('modifier-le-comptable/<int:id>/', modifier_le_comptable, name="modifier_le_comptable"),
     path('annee-scolaire/cree-une-annee-scolaire', cree_une_annee_scolaire, name="cree_une_annee_scolaire"),
     path('annee-scolaires/modifie-une-annee-scolaire/<int:id>', modifie_une_annee_scolaire, name="modifie_une_anne_scolaire"),
     path('semestres/modifie-une-semestre/<int:id>', modifie_une_semestre, name="modifie_une_semestre"),
@@ -122,57 +116,6 @@ urlpatterns = [
     path('liste-des-eleves-pdf/', liste_des_eleves_pdf, name="liste_des_eleves_pdf"),
     path('erreur-access/', erreur_access, name="erreur_access"),
     path('erreur-access-refuser/', erreur_access_refuser, name="erreur_access_refuser"),
-
-
-### <----------------------------------------------------------------------------------------------------------->
-### <===================================== LIEN POUR L'AFFICHAGE DES FRAIS SCOLAIRES   =========================>
-### <----------------------------------------------------------------------------------------------------------->
-
-    path('frais-scolaire-7eme/', frais_scolaires_7eme_annee, name="frais_scolaires_7eme_annee"),
-    path('frais-scolaire-8eme/', frais_scolaires_8eme_annee, name="frais_scolaires_8eme_annee"),
-    path('frais-scolaire-1ere-SC/', frais_scolaires_1ere_SC, name="frais_scolaires_1ere_SC"),
-    path('frais-scolaire-1ere-CG/', frais_scolaires_1ere_CG, name="frais_scolaires_1ere_CG"),
-    path('frais-scolaire-2eme-SC/', frais_scolaires_2eme_SC, name="frais_scolaires_2eme_SC"),
-    path('frais-scolaire-2eme-CG/', frais_scolaires_2eme_CG, name="frais_scolaires_2eme_CG"),
-    path('frais-scolaire-3eme-SC/', frais_scolaires_3eme_SC, name="frais_scolaires_3eme_SC"),
-    path('frais-scolaire-3eme-CG/', frais_scolaires_3eme_CG, name="frais_scolaires_3eme_CG"),
-    path('frais-scolaire-4eme-SC/', frais_scolaires_4eme_SC, name="frais_scolaires_4eme_SC"),
-    path('frais-scolaire-4eme-CG/', frais_scolaires_4eme_CG, name="frais_scolaires_4eme_CG"),
-
-
-### <----------------------------------------------------------------------------------------------------------->
-### <===================================== LIEN POUR AJOUTER ET MODIFIER DES FRAIS SCOLAIRES   =========================>
-### <----------------------------------------------------------------------------------------------------------->
-
-    path('frais-scolaire-7eme-annee/ajouter-le-paiement/', frais_scolaires_7eme, name="frais_scolaires_7eme"),
-    path('frais-scolaire-7eme-annee/modifie-les-paiement/<int:eleve_id>/', modifie_frais_scolaire_7eme, name="modifie_frais_scolaire_7eme"),
-
-    path('frais-scolaire-8eme-annee/ajouter-le-paiement/', frais_scolaires_8eme, name="frais_scolaires_8eme"),
-    path('frais-scolaire-8eme-annee/modifie-les-paiement/<int:eleve_id>/', modifie_frais_scolaire_8eme, name="modifie_frais_scolaire_8eme"),
-
-    path('frais-scolaire-1ere-annee-sc/ajouter-le-paiement/', frais_scolaires_1ere_sc, name="frais_scolaires_1ere_sc"),
-    path('frais-scolaire-1ere-annee-sc/modifie-les-paiement/<int:eleve_id>/', modifie_frais_scolaire_1ere_sc, name="modifie_frais_scolaire_1ere_sc"),
-
-    path('frais-scolaire-1ere-annee-cg/ajouter-le-paiement/', frais_scolaires_1ere_cg, name="frais_scolaires_1ere_cg"),
-    path('frais-scolaire-1ere-annee-cg/modifie-les-paiement/<int:eleve_id>/', modifie_frais_scolaire_1ere_cg, name="modifie_frais_scolaire_1ere_cg"),
-
-    path('frais-scolaire-2eme-annee-sc/ajouter-le-paiement/', frais_scolaires_2eme_sc, name="frais_scolaires_2eme_sc"),
-    path('frais-scolaire-2eme-annee-sc/modifie-les-paiement/<int:eleve_id>/', modifie_frais_scolaire_2eme_sc, name="modifie_frais_scolaire_2eme_sc"),
-
-    path('frais-scolaire-2eme-annee-cg/ajouter-le-paiement/', frais_scolaires_2eme_cg, name="frais_scolaires_2eme_cg"),
-    path('frais-scolaire-2eme-annee-cg/modifie-les-paiement/<int:eleve_id>/', modifie_frais_scolaire_2eme_cg, name="modifie_frais_scolaire_2eme_cg"),
-
-    path('frais-scolaire-3eme-annee-sc/ajouter-le-paiement/', frais_scolaires_3eme_sc, name="frais_scolaires_3eme_sc"),
-    path('frais-scolaire-3eme-annee-sc/modifie-les-paiement/<int:eleve_id>/', modifie_frais_scolaire_3eme_sc, name="modifie_frais_scolaire_3eme_sc"),
-
-    path('frais-scolaire-3eme-annee-cg/ajouter-le-paiement/', frais_scolaires_3eme_cg, name="frais_scolaires_3eme_cg"),
-    path('frais-scolaire-3eme-annee-cg/modifie-les-paiement/<int:eleve_id>/', modifie_frais_scolaire_3eme_cg, name="modifie_frais_scolaire_3eme_cg"),
-
-    path('frais-scolaire-4eme-annee-sc/ajouter-le-paiement/', frais_scolaires_4eme_sc, name="frais_scolaires_4eme_sc"),
-    path('frais-scolaire-4eme-annee-sc/modifie-les-paiement/<int:eleve_id>/', modifie_frais_scolaire_4eme_sc, name="modifie_frais_scolaire_4eme_sc"),
-
-    path('frais-scolaire-4eme-annee-cg/ajouter-le-paiement/', frais_scolaires_4eme_cg, name="frais_scolaires_4eme_cg"),
-    path('frais-scolaire-4eme-annee-cg/modifie-les-paiement/<int:eleve_id>/', modifie_frais_scolaire_4eme_cg, name="modifie_frais_scolaire_4eme_cg"),
 
 
 ### <----------------------------------------------------------------------------------------------------------->
